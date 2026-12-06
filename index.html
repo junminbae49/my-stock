@@ -1,4 +1,3 @@
-[my_stock_ai_smc (5).html](https://github.com/user-attachments/files/35905171/my_stock_ai_smc.5.html)
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -95,14 +94,14 @@
               구글 시트 연동 · 읽기 전용
             </span>
           </div>
-          <p id="lastSyncText" class="truncate text-[11px] text-slate-400">📦 스냅샷 기준 2026-12-05 16:45 · 실시간 연동 대기</p>
+          <p id="lastSyncText" class="truncate text-[11px] text-slate-400">📦 시트 데이터 2026-12-05 20:19 · 실시간 연동 대기</p>
         </div>
       </div>
 
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <label class="hidden cursor-pointer items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 md:inline-flex">
           <input id="autoRefresh30m" type="checkbox" checked class="accent-sky-400" />
-          <span>30분 자동갱신</span>
+          <span>10분 자동갱신</span>
         </label>
         <a id="openSheetLink" href="https://docs.google.com/spreadsheets/d/1GMmqB_1IxiVd4zOsOkKM8MeRo8LrQfmlKMRI34bTsAg/edit" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 sm:inline-flex">
           <i data-lucide="external-link" class="h-3.5 w-3.5 text-slate-400"></i>
@@ -196,7 +195,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-sm font-extrabold text-white">🔄 시장 사이클 4단계 · 현재 위치</h2>
-            <span id="cycleCurrentBadge" class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200">2단계 · 회복 (상승 초기)</span>
+            <span id="cycleCurrentBadge" class="rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200">현재 위치 계산 중...</span>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="cycleAutoResetBtn" type="button" class="hidden rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/25">📍 현재 위치로 복귀</button>
@@ -218,7 +217,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-sm font-extrabold text-white">🚦 오늘의 데이트레이딩 GO / NO-TRADE 신호등</h2>
-            <span id="dtSignalBadge" class="rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200">🟢 GO · 80점 (주도주 눌림 단타 적극 대응)</span>
+            <span id="dtSignalBadge" class="rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200">신호등 실시간 계산 중...</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <div class="flex flex-wrap items-center gap-0.5 rounded-xl border border-slate-700/80 bg-slate-950/80 p-0.5 text-[10px] font-bold">
@@ -230,6 +229,11 @@
               <button type="button" data-dt-session="CLOSE" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">14:00 종가베팅</button>
               <button type="button" data-dt-session="AFTER" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">15:40~20:00 애프터(NXT)</button>
             </div>
+            <div class="flex items-center gap-0.5 rounded-xl border border-indigo-500/40 bg-slate-950/90 p-0.5 text-[10px] font-bold" title="신호등 판정 성향 전환">
+              <button type="button" data-dt-profile="DEFENSIVE" class="dt-profile-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">🛡️ 보수</button>
+              <button type="button" data-dt-profile="BALANCED" class="dt-profile-btn rounded-lg bg-indigo-500 px-2 py-1 text-white">⚖️ 균형</button>
+              <button type="button" data-dt-profile="AGGRESSIVE" class="dt-profile-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">🔥 공격</button>
+            </div>
             <button id="openDualScalpFromDtBtn" type="button" class="rounded-xl border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 hover:bg-amber-500/30">⚡ 듀얼 호가창 또닥이 열기</button>
             <button id="toggleDayTradeCardBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-slate-800">신호등 접기</button>
           </div>
@@ -240,7 +244,7 @@
       <div class="panel-card rounded-2xl p-3.5 sm:p-4">
         <div class="flex flex-col gap-2.5">
           <div>
-            <h2 class="text-sm font-bold text-white">AI 관점 브리핑 (평일 07·10·12·14·16시경 자동 갱신)</h2>
+            <h2 class="text-sm font-bold text-white">AI 관점 브리핑 (평일 6회 · 07:55·08:55·10:00·14:00·15:35·18:00경 자동 갱신)</h2>
             <p id="briefingUpdatedText" class="text-xs text-slate-400">총 15종목 자동 연동 · ☆ 고정 및 ▲▼ 순서 변경 가능</p>
           </div>
           <!-- 시장 시나리오 전환 (상승장 · 하락장 · 동시 비교) -->
@@ -1677,7 +1681,7 @@
       dtExpandedPick: null,
       dtExpandedTheme: null,
       dtOrderStyle: "DAY",
-      dtUpdatedAt: "2026-12-05 16:45",
+      dtUpdatedAt: "2026-12-05 20:19",
       dtLiveSynced: false,
       dtPicks: [
         { name: "KB금융", sym: "KRX:105560", price: 149300, score: 82, tag: "-0.80% · 코스피 -5.01% 폭락장 최강 방어력·배당/밸류업 피난처", entry: "146,500~148,500원", tp: "154,000~158,000원", sl: "143,000원", url: "https://www.newspim.com/news/view/20261204000949" },
@@ -1688,8 +1692,8 @@
       dtThemePicks: [
         { name: "한국정보인증", sym: "KOSDAQ:053300", price: 8420, theme: "🔐 양자내성암호·상한가(코스닥)", tag: "+29.94% 상한가·52주 신고가·공동인증서 PQC 상용화·거래대금 786억", entry: "7,950~8,250원", tp: "9,100~9,600원", sl: "7,600원", url: "https://alphasquare.co.kr/home/insight/posts/b554126c-fc1f-4b7f-bfa3-bb9d7ee9ee1f" },
         { name: "엑스게이트", sym: "KOSDAQ:356680", price: 31700, theme: "🔐 양자보안·신고가(코스닥)", tag: "+22.63%·거래대금 5,501억 폭발·美 NSA PQC 전환 권고 대장주", entry: "29,800~31,000원", tp: "33,600~35,500원", sl: "28,400원", url: "https://alphasquare.co.kr/home/insight/posts/b554126c-fc1f-4b7f-bfa3-bb9d7ee9ee1f" },
-        { name: "신성델타테크", sym: "KOSDAQ:065350", price: 0, theme: "⚡ 초전도체·상한가(코스닥)", tag: "+29.97% 상한가·파워로직스(+29.93%) 동반 상한가·테마 순환매", entry: "시초 눌림 -3~-5%", tp: "+7~+12% 분할", sl: "시초 저가 이탈 시", url: "https://alphasquare.co.kr/home/insight/posts/b554126c-fc1f-4b7f-bfa3-bb9d7ee9ee1f" },
-        { name: "라닉스", sym: "KOSDAQ:317120", price: 0, theme: "🔐 차량보안칩·PQC(코스닥)", tag: "+29.99% 상한가·양자내성암호(PQC) 테마 동반 강세", entry: "시초 눌림 -3~-5%", tp: "+7~+12% 분할", sl: "시초 저가 이탈 시", url: "https://alphasquare.co.kr/home/insight/posts/b554126c-fc1f-4b7f-bfa3-bb9d7ee9ee1f" }
+        { name: "신성델타테크", sym: "KOSDAQ:065350", price: 42500, theme: "⚡ 초전도체·상한가(코스닥)", tag: "+29.97% 상한가(저가 39,250원)·파워로직스 동반 상한가·거래대금 469억", entry: "41,500~42,100원 (2차 40,100~40,800원)", tp: "44,200~45,500원", sl: "39,200원", url: "https://alphasquare.co.kr/home/stock-summary?code=065350" },
+        { name: "라닉스", sym: "KOSDAQ:317120", price: 1738, theme: "⚠️ CB공시·패스주의(코스닥)", tag: "+29.99% 상한가 후 장마감 20억 사모 CB 발행 공시(9.11% 희석) — 단타 패스 권고", entry: "패스 권고 (관찰만 1,620~1,660원)", tp: "1,780~1,830원", sl: "1,560원", url: "https://www.sisamagazine.co.kr/article/1000000001370" }
       ],
       dtAvoids: [
         { name: "AI·반도체 시초 갭하락 성급한 물타기", reason: "밤사이 엔비디아 -7.81%·SOX -6.4% 급락 여파, 오전 투매 진정 전 추격 매수 금지" },
@@ -2269,47 +2273,75 @@
     ];
 
     function detectMarketCyclePosition() {
-      // 시트 연동 데이터(KODEX 200 기술지표 및 8대 섹터 강도)를 기반으로 4단계 자동 판정
-      const k200 = (state.techScores || []).find(t => /KODEX\s*200|069500/i.test(String(t.name || "") + " " + String(t.ticker || "")));
-      const regimeStr = String(state.marketRegime || "");
-      let stageId = 2; // 기본(2026-12-01 마감 기준): 2단계 회복 (상승 초기)
+      // 시트 실시간 데이터(⑥ 시장 국면 배너 + ⑦ AI 브리핑 평균 점수/강약 분포 + KODEX 200 기술지표) 기반 4단계 자동 판정
+      const k200 = (state.techScores || []).find(t => /KODEX\s*200|069500/i.test(String(t.name || "") + " " + String(t.ticker || t.symbol || "")));
+      const regimeStr = String(state.marketRegime || "").trim();
+      const briefs = (state.briefings || []).filter(b => b && b.name);
+      const parsedScores = briefs.map(b => {
+        const m = String(b.verdict || "").match(/(\d{1,3})\s*점/);
+        return m ? Number(m[1]) : null;
+      }).filter(v => v !== null && !Number.isNaN(v));
+      const avgBrief = parsedScores.length ? Math.round(parsedScores.reduce((a, b) => a + b, 0) / parsedScores.length) : 0;
+      const greenCnt = briefs.filter(b => /🟢|매수|강세|비중확대/.test(String(b.verdict || ""))).length;
+      const redCnt = briefs.filter(b => /🔴|회피|관망|매도|경계|이탈/.test(String(b.verdict || ""))).length;
+      const briefSummary = briefs.length
+        ? `시트 ⑦ 브리핑 ${briefs.length}종목(강세 ${greenCnt} · 주의 ${redCnt}${avgBrief ? ` · 평균 ${avgBrief}점` : ""})`
+        : "시트 실시간 데이터 기준";
+      const regimeShort = regimeStr.length > 105 ? regimeStr.slice(0, 105) + "…" : regimeStr;
+
+      let stageId = 2;
       let xPos = 294;
       let yPos = 114.3;
-      let evidence = "2026-12-01 정규장 마감 기준: 코스피 5,284.58(11/25 저점 대비 4거래일 +12.5% 반등), KODEX 200 20일선 상향 돌파(⚡ 반등 시도 · 52주 위치 28.8% · RSI 49.6), 11월 반도체 수출 사상 최대(629.8억 달러) 및 외국인 3거래일 4.94조 순매수 vs 개인 5.8조 순매도(의심 구간)로 전형적인 2단계 회복 초입입니다.";
+      let evidence = `${regimeShort || "시트 ⑥ 시장 국면 대기"} | ${briefSummary}`;
 
-      if (k200 && Number(k200.price) > 0 && Number(k200.ma20) > 0) {
+      const isCrash = /🔴|급락|사이드카|폭락|투매|약세장|현금\s*비중\s*확대|하락장/.test(regimeStr);
+      const isCaution = !isCrash && /🟡|혼조|조정|경계|눌림|관망|선별/.test(regimeStr);
+      const isOverheat = !isCrash && /과열|신고가|버블/.test(regimeStr);
+      const isBull = !isCrash && !isCaution && /🟢|상승장|강세|반등|돌파/.test(regimeStr);
+
+      const hasK200 = k200 && Number(k200.price) > 0 && Number(k200.ma20) > 0;
+      const w52Raw = hasK200 ? Number(k200.pos52 || 0.5) : 0.5;
+      const w52Pct = w52Raw > 1 ? w52Raw : w52Raw * 100;
+
+      if (isCrash) {
+        if (/침체|바닥|축적/.test(regimeStr) || (hasK200 && w52Pct < 25)) {
+          stageId = 1; xPos = 108; yPos = 164.5;
+          evidence = `시트 실시간 판정(침체·바닥 경계): ${regimeShort} · ${briefSummary} — 투매 진정 및 바닥 확인 전까지 현금 방어 우선 구간입니다.`;
+        } else {
+          stageId = 4; xPos = 694; yPos = 65.8;
+          evidence = `시트 실시간 판정(급락·분배 경계): ${regimeShort} · ${briefSummary} — 단기 변동성 확대 및 리스크 관리(현금 비중 확대) 구간입니다.`;
+        }
+      } else if (isOverheat || (isBull && avgBrief >= 78 && greenCnt >= Math.max(4, Math.round(briefs.length * 0.65)))) {
+        stageId = 3; xPos = 502; yPos = 51;
+        evidence = `시트 실시간 판정(상승·과열): ${regimeShort || "강세 추세 지속"} · ${briefSummary} — 추격 매수보다 분할 익절·트레일링 스탑 중심 대응 구간입니다.`;
+      } else if (isBull) {
+        stageId = 2; xPos = 294; yPos = 114.3;
+        evidence = `시트 실시간 판정(회복·상승 초기): ${regimeShort} · ${briefSummary} — 주도 섹터 20일선·VWAP 눌림목 분할 매수 유리 구간입니다.`;
+      } else if (isCaution) {
+        stageId = (redCnt > greenCnt && avgBrief > 0 && avgBrief < 60) ? 4 : 2;
+        xPos = stageId === 4 ? 694 : 294;
+        yPos = stageId === 4 ? 65.8 : 114.3;
+        evidence = `시트 실시간 판정(혼조·선별 대응): ${regimeShort} · ${briefSummary} — 지수 변동성 대비 대장주 위주 선별·보수적 분할 대응 구간입니다.`;
+      } else if (hasK200) {
         const price = Number(k200.price);
         const ma20 = Number(k200.ma20);
         const ma60 = Number(k200.ma60 || 0);
         const rsi = Number(k200.rsi || 50);
-        const w52 = Number(k200.pos52 || 0.3); // 0~1 or 0~100
-        const w52Pct = w52 > 1 ? w52 : w52 * 100;
         const above20 = price >= ma20;
         const above60 = ma60 > 0 ? price >= ma60 : above20;
-
         if (!above20 && w52Pct >= 72) {
-          stageId = 4;
-          xPos = 694; yPos = 65.8;
-          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 52주 고점권(${w52Pct.toFixed(1)}%)에서 20일선(${Math.round(ma20).toLocaleString()}원)을 하향 이탈해 고점 분배 구간으로 판단됩니다.`;
+          stageId = 4; xPos = 694; yPos = 65.8;
+          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 52주 고점권(${w52Pct.toFixed(1)}%)에서 20일선(${Math.round(ma20).toLocaleString()}원)을 하향 이탈했습니다.`;
         } else if (above20 && above60 && (w52Pct >= 62 || rsi >= 65)) {
-          stageId = 3;
-          xPos = 502; yPos = 51;
-          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 20일·60일선 정배열 상단에 위치하고 52주 위치 ${w52Pct.toFixed(1)}% · RSI ${rsi.toFixed(1)}로 상승·과열 구간입니다.`;
+          stageId = 3; xPos = 502; yPos = 51;
+          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 20일·60일선 정배열 상단(RSI ${rsi.toFixed(1)})으로 상승·과열 구간입니다.`;
         } else if (!above20 && !above60 && w52Pct < 25) {
-          stageId = 1;
-          xPos = 108; yPos = 164.5;
-          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 20일·60일선 하단 및 52주 저점권(${w52Pct.toFixed(1)}%)에 머물러 침체·바닥(축적기) 구간입니다.`;
+          stageId = 1; xPos = 108; yPos = 164.5;
+          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 52주 저점권(${w52Pct.toFixed(1)}%)에 머물러 침체·바닥 구간입니다.`;
         } else {
-          stageId = 2;
-          xPos = 294; yPos = 114.3;
-          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원)이 20일선(${Math.round(ma20).toLocaleString()}원) 상단 반등 시도 중이며 52주 위치 ${w52Pct.toFixed(1)}% · RSI ${rsi.toFixed(1)}로 회복(상승 초기) 구간입니다.`;
+          stageId = 2; xPos = 294; yPos = 114.3;
+          evidence = `시트 실시간 판정: KODEX 200(${Math.round(price).toLocaleString()}원) 20일선(${Math.round(ma20).toLocaleString()}원) 부근 · ${briefSummary}`;
         }
-      } else if (/약세장|침체|바닥/.test(regimeStr)) {
-        stageId = 1; xPos = 108; yPos = 164.5;
-      } else if (/과열|신고가/.test(regimeStr)) {
-        stageId = 3; xPos = 502; yPos = 51;
-      } else if (/천장|분배/.test(regimeStr)) {
-        stageId = 4; xPos = 694; yPos = 65.8;
       }
 
       return { stageId, xPos, yPos, evidence };
@@ -3365,7 +3397,35 @@
     function renderMarketFlowBreadth() {
       const box = document.getElementById("marketFlowBreadthGrid");
       if (!box) return;
-      box.innerHTML = MARKET_FLOW_BREADTH.map(m => {
+      const ksLive = liveMarketQuoteCache["^KS11"];
+      const kqLive = liveMarketQuoteCache["^KQ11"];
+      const regStr = String(state.marketRegime || "");
+      const ksMatch = regStr.match(/코스피\s*([0-9,]+\.?\d*)\s*([+-]?[0-9.]+%)?/);
+      const kqMatch = regStr.match(/코스닥\s*([0-9,]+\.?\d*)\s*([+-]?[0-9.]+%)?/);
+      const sheetDateTag = ((state.briefings && state.briefings[0] && state.briefings[0].updated) || state.dtUpdatedAt || "최신").slice(0, 10);
+      const dynamicRows = MARKET_FLOW_BREADTH.map((orig, idx) => {
+        const m = { ...orig };
+        if (idx === 0) {
+          if (ksLive && ksLive.price > 0) {
+            m.market = "🇰🇷 코스피 (KOSPI · 실시간)";
+            m.close = `${ksLive.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} (${ksLive.chgPct >= 0 ? "+" : ""}${ksLive.chgPct.toFixed(2)}%)`;
+          } else if (ksMatch) {
+            m.market = `🇰🇷 코스피 (KOSPI · ${sheetDateTag} 시트)`;
+            m.close = `${ksMatch[1]}${ksMatch[2] ? ` (${ksMatch[2]})` : ""}`;
+          }
+          if (regStr) m.badge = regStr.slice(0, 42) + (regStr.length > 42 ? "…" : "");
+        } else if (idx === 1) {
+          if (kqLive && kqLive.price > 0) {
+            m.market = "🇰🇷 코스닥 (KOSDAQ · 실시간)";
+            m.close = `${kqLive.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} (${kqLive.chgPct >= 0 ? "+" : ""}${kqLive.chgPct.toFixed(2)}%)`;
+          } else if (kqMatch) {
+            m.market = `🇰🇷 코스닥 (KOSDAQ · ${sheetDateTag} 시트)`;
+            m.close = `${kqMatch[1]}${kqMatch[2] ? ` (${kqMatch[2]})` : ""}`;
+          }
+        }
+        return m;
+      });
+      box.innerHTML = dynamicRows.map(m => {
         const totStocks = m.up + m.flat + m.down || 1;
         const upPct = (m.up / totStocks) * 100;
         const downPct = (m.down / totStocks) * 100;
@@ -3731,37 +3791,148 @@
       }
     };
 
+    function getKstTodayKey() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+        const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        return `${m.year}-${m.month}-${m.day}`;
+      } catch {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    function loadDtGuardrails() {
+      const key = "mystock_dt_guard_" + getKstTodayKey();
+      try {
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [false, false, false];
+        return Array.isArray(arr) && arr.length === 3 ? arr.map(Boolean) : [false, false, false];
+      } catch {
+        return [false, false, false];
+      }
+    }
+
+    function saveDtGuardrails(arr) {
+      const key = "mystock_dt_guard_" + getKstTodayKey();
+      try { localStorage.setItem(key, JSON.stringify(arr)); } catch {}
+    }
+
+    function getDtRiskProfile() {
+      if (state.dtRiskProfile) return state.dtRiskProfile;
+      try {
+        const v = localStorage.getItem("mystock_dt_profile");
+        if (v === "DEFENSIVE" || v === "BALANCED" || v === "AGGRESSIVE") {
+          state.dtRiskProfile = v;
+          return v;
+        }
+      } catch {}
+      state.dtRiskProfile = "BALANCED";
+      return "BALANCED";
+    }
+
+    function setDtRiskProfile(p) {
+      state.dtRiskProfile = (p === "DEFENSIVE" || p === "AGGRESSIVE") ? p : "BALANCED";
+      try { localStorage.setItem("mystock_dt_profile", state.dtRiskProfile); } catch {}
+    }
+
+    function getDtTradeStyle() {
+      if (state.dtTradeStyle) return state.dtTradeStyle;
+      try {
+        const v = localStorage.getItem("mystock_dt_tstyle");
+        if (["SCALP", "PULLBACK", "BREAKOUT", "CLOSING"].includes(v)) {
+          state.dtTradeStyle = v;
+          return v;
+        }
+      } catch {}
+      state.dtTradeStyle = "PULLBACK";
+      return "PULLBACK";
+    }
+
+    function setDtTradeStyle(s) {
+      state.dtTradeStyle = ["SCALP", "PULLBACK", "BREAKOUT", "CLOSING"].includes(s) ? s : "PULLBACK";
+      try { localStorage.setItem("mystock_dt_tstyle", state.dtTradeStyle); } catch {}
+    }
+
     function computeDayTradeTrafficSignal() {
       const k200 = (state.techScores || []).find(t => /KODEX\s*200|069500/i.test(String(t.name || "") + " " + String(t.ticker || t.symbol || "")));
       const secList = (state.sectorEtfs && state.sectorEtfs.length ? state.sectorEtfs : INITIAL_SECTOR_ETFS);
+      const regimeStr = String(state.marketRegime || "").trim();
+      const regimeShort = regimeStr.length > 92 ? regimeStr.slice(0, 92) + "…" : regimeStr;
 
-      // ① 시장 국면 & 양대 지수 추세 (25점)
-      let f1 = 23;
-      let f1Desc = "KODEX 200(86,615원 ≥ 20일선 79,724원) & 나스닥100 QQQ($666.26 ≥ 20일선 $660.39) 양대 지수 20일선 상회 (🟢 상승장 적극 대응)";
-      if (k200 && Number(k200.price) > 0 && Number(k200.ma20) > 0) {
+      const briefs = (state.briefings || []).filter(b => b && b.name);
+      const briefScores = briefs.map(b => {
+        const m = String(b.verdict || "").match(/(\d{1,3})\s*점/);
+        return m ? Number(m[1]) : null;
+      }).filter(v => v !== null && !Number.isNaN(v));
+      const avgBriefScore = briefScores.length ? Math.round(briefScores.reduce((a, b) => a + b, 0) / briefScores.length) : 60;
+      const strongBriefs = briefs.filter(b => /🟢|매수|강세|비중확대/.test(String(b.verdict || "")));
+      const weakBriefs = briefs.filter(b => /🔴|회피|관망|매도|경계|이탈|주의/.test(String(b.verdict || "")));
+
+      const picks = (state.dtPicks && state.dtPicks.length) ? state.dtPicks : [];
+      const themePicks = (state.dtThemePicks && state.dtThemePicks.length) ? state.dtThemePicks : [];
+      const avoids = (state.dtAvoids && state.dtAvoids.length) ? state.dtAvoids : [];
+
+      const isSidecarOrShock = /사이드카|서킷|폭락|투매|쇼크|-5\.|-6\./.test(regimeStr);
+      const isCrashRegime = /🔴|급락|사이드카|폭락|투매|약세장|현금\s*비중\s*확대|하락장/.test(regimeStr);
+      const isCautionRegime = !isCrashRegime && /🟡|혼조|경계|조정|관망|보합|선별/.test(regimeStr);
+      const isBullRegime = !isCrashRegime && !isCautionRegime && /🟢|상승장|강세|반등|돌파/.test(regimeStr);
+
+      // ① 시장 국면 & 지수 추세 (25점) — 시트 ⑥ 실시간 국면 배너 + KODEX 200 연동
+      let f1 = 15;
+      let f1Desc = regimeShort ? `시트 ⑥ 국면: ${regimeShort}` : "시트 ⑥ 시장 국면 대기 중";
+      if (isCrashRegime) {
+        f1 = isSidecarOrShock ? 4 : 7;
+        f1Desc = `🔴 급락·하락 경계 감지 — ${regimeShort}`;
+      } else if (isCautionRegime) {
+        f1 = 14;
+        f1Desc = `🟡 혼조·선별 국면 — ${regimeShort}`;
+      } else if (isBullRegime) {
+        const k200Above = k200 && Number(k200.price) > 0 && Number(k200.ma20) > 0 ? Number(k200.price) >= Number(k200.ma20) : true;
+        f1 = k200Above ? 23 : 18;
+        f1Desc = `🟢 상승 추세 확인 — ${regimeShort}`;
+      } else if (k200 && Number(k200.price) > 0 && Number(k200.ma20) > 0) {
         const above20 = Number(k200.price) >= Number(k200.ma20);
-        f1 = above20 ? 23 : 12;
+        f1 = above20 ? 21 : 10;
         f1Desc = above20
-          ? `KODEX 200(${Math.round(k200.price).toLocaleString()}원 ≥ 20일선 ${Math.round(k200.ma20).toLocaleString()}원) & QQQ($666.26) 동반 상단 안착 · 🟢 상승장 적극 대응`
-          : `KODEX 200(${Math.round(k200.price).toLocaleString()}원) 20일선 하회 · 보수적 단타 제한`;
+          ? `KODEX 200(${Math.round(k200.price).toLocaleString()}원 ≥ 20일선 ${Math.round(k200.ma20).toLocaleString()}원) 상단 유지`
+          : `KODEX 200(${Math.round(k200.price).toLocaleString()}원) 20일선 하회 · 보수적 대응`;
       }
 
-      // ② 외국인·기관·정책 수급 동조성 (25점)
-      const f2 = 20;
-      const f2Desc = "코스피 기관 +5,570억 원 순매수 · 외인 삼성전자 5일 연속 순매수 + 전력인프라·방산·전기전자 동반 강세";
+      // ② 외인·기관 수급 & 핵심종목 강도 (25점) — 시트 ⑦ AI 브리핑 실시간 집계
+      let f2 = Math.round(Math.max(4, Math.min(24, (avgBriefScore - 35) * 0.45 + (strongBriefs.length - weakBriefs.length) * 1.2)));
+      if (isCrashRegime) f2 = Math.min(f2, isSidecarOrShock ? 7 : 10);
+      const topStrongNames = strongBriefs.slice(0, 3).map(b => b.name).join("·");
+      const f2Desc = briefs.length
+        ? `시트 ⑦ ${briefs.length}종목 실시간 집계: 강세(🟢) ${strongBriefs.length} · 주의(🔴) ${weakBriefs.length} · 평균 ${avgBriefScore}점${topStrongNames ? ` (강세: ${topStrongNames})` : ""}`
+        : "시트 ⑦ 브리핑 동기화 대기 — 수급 확인 후 진입 권장";
 
-      // ③ 장중 변동성 & 윗꼬리 소화도 (20점)
-      const f3 = 14;
-      const f3Desc = "전선·전력·테마주 장초 변동성 확대 — 시초가 +4%↑ 갭추격 및 1분 내 추격 추가매수 금지, 09:15 이후 5분봉 VWAP 눌림목 필수";
+      // ③ 장중 변동성 & 윗꼬리 안정도 (20점) — 시트 ⑥ 변동성 + 시트 ⑩ 회피 종목 수 연동
+      let f3 = isCrashRegime ? (isSidecarOrShock ? 5 : 8) : isCautionRegime ? 12 : 16;
+      if (avoids.length >= 4) f3 = Math.max(4, f3 - 2);
+      const f3Desc = isCrashRegime
+        ? `변동성 경계(회피 ${avoids.length}종목 지정) — 투매·반대매매 구간 시초 추격 및 1분 불타기 절대 금지`
+        : `시트 ⑩ 회피 ${avoids.length}종목 필터링 — 시초가 +4%↑ 갭추격 금지, 09:15 이후 5분봉 VWAP 눌림목 원칙`;
 
-      // ④ 주도 섹터 명확성 & 거래량 (15점)
+      // ④ 주도 섹터 명확성 & 거래대금 압축도 (15점) — 시트 ⑩ 속보·테마 TOP 실시간 연동
       const hotSectors = secList.filter(s => /주도|🔥|강세|🟢/.test(String(s.status || "")));
-      const f4 = hotSectors.length >= 3 ? 14 : 11;
-      const f4Desc = "주도 섹터 명확: 전력인프라·전선(HD현대일렉트릭·대원전선·LS ELECTRIC) · 반도체/기판(삼성전자·삼성전기) · 우주방산(한화에어로)";
+      const dtPoolCount = picks.length + themePicks.length;
+      let f4 = dtPoolCount >= 6 ? 13 : dtPoolCount >= 3 ? 10 : 7;
+      if (isCrashRegime) f4 = Math.min(f4, 9);
+      else if (hotSectors.length >= 3) f4 = Math.min(15, f4 + 1);
+      const dtTopNames = [...picks.slice(0, 2), ...themePicks.slice(0, 2)].map(p => p.name).filter(Boolean).join("·");
+      const f4Desc = dtPoolCount
+        ? `시트 ⑩ 실시간 압축: 속보 ${picks.length} · 테마 ${themePicks.length}${dtTopNames ? ` (${dtTopNames})` : ""} · 거래대금 상위 대장주 한정`
+        : "시트 ⑩ 추천 종목 대기 중 — 주도 섹터 거래대금 집중 확인 필요";
 
-      // ⑤ 당일 매크로·오버행 이벤트 안전도 (15점)
-      const f5 = 11;
-      const f5Desc = "국내 증시 강세 모멘텀 지속 vs 미 상원 젠슨 황 청문회 발언 변동성 경계 · 거래대금 1,000억↑ 대장주 중심 압축";
+      // ⑤ 당일 매크로·이벤트 안전도 (15점) — 시트 ⑥ 리스크 키워드 + 시트 ⑩ 회피 사유 연동
+      const hasMacroRisk = /쇼크|사이드카|관세|청문회|FOMC|CPI|지정학|전쟁|급락|서킷/.test(regimeStr);
+      let f5 = isCrashRegime ? 4 : hasMacroRisk ? 8 : isCautionRegime ? 10 : 13;
+      const avoidTopNames = avoids.slice(0, 3).map(a => a.name).filter(Boolean).join("·");
+      const f5Desc = isCrashRegime
+        ? `대외·지수 충격 경계 구간${avoidTopNames ? ` (회피: ${avoidTopNames})` : ""} — 현금 방어 최우선, 무리한 역추세 매수 금지`
+        : hasMacroRisk
+          ? `매크로 이벤트 변동성 경계${avoidTopNames ? ` (회피: ${avoidTopNames})` : ""} — 소액 분할·손절선 사전 확정 필수`
+          : `특이 매크로 쇼크 제한적${avoidTopNames ? ` (주의: ${avoidTopNames})` : ""} — 거래대금 1,000억↑ 주도주 눌림 대응`;
 
       // 6대 KRX/NXT 시간대 세션 자동 판별 (KST 기준)
       let mode = state.dtSessionMode || "AUTO";
@@ -3796,55 +3967,264 @@
       const sessionLabel = prof.label;
       const sessionRule = prof.rule;
 
-      const rawTotal = f1 + f2 + f3 + f4 + f5;
+      const riskProfile = getDtRiskProfile();
+      const profileCfg = riskProfile === "DEFENSIVE"
+        ? { label: "🛡️ 보수 방어형", goCut: 80, selCut: 62, w: [35, 22, 18, 10, 15], shockPen: 15 }
+        : riskProfile === "AGGRESSIVE"
+          ? { label: "🔥 테마 공격형", goCut: 70, selCut: 50, w: [18, 22, 18, 30, 12], shockPen: 8 }
+          : { label: "⚖️ 기본 균형형", goCut: 75, selCut: 55, w: [25, 25, 20, 15, 15], shockPen: 12 };
+
+      const rawTotal = Math.round(
+        (f1 / 25) * profileCfg.w[0] +
+        (f2 / 25) * profileCfg.w[1] +
+        (f3 / 20) * profileCfg.w[2] +
+        (f4 / 15) * profileCfg.w[3] +
+        (f5 / 15) * profileCfg.w[4]
+      );
       const total = Math.max(0, Math.min(100, rawTotal + sessionBonus));
 
       let grade = "GO";
-      let badgeText = `🟢 GO · ${total}점 (주도주 눌림 단타 적극 대응)`;
+      let badgeText = `🟢 GO · ${total}점 (${profileCfg.label} · 적극 대응)`;
       let badgeCls = "rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200";
       let lightColor = "emerald";
-      let summaryHeadline = "양대 지수 20일선 상회 + 전력인프라·반도체·방산 주도 섹터 수급 압축! 시간대별 규칙을 지켜 눌림목 중심으로 대응하세요.";
+      let summaryHeadline = `[${profileCfg.label}] 시트 실시간 상승장(${total}점) · ${dtTopNames ? `${dtTopNames} 등 ` : ""}주도주 VWAP 눌림목과 시간대별 원칙에 맞춰 대응하세요.`;
 
-      if (resolvedSession === "MID" || total < 55) {
-        grade = resolvedSession === "MID" && total >= 55 ? "SELECTIVE" : "NO-TRADE";
-        if (resolvedSession === "MID") {
-          badgeText = `🟡 휴식 권장 · ${total}점 (11:00~13:30 점심장 신규 단타 자제)`;
-          badgeCls = "rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-200";
-          lightColor = "amber";
-          summaryHeadline = "점심장 거래대금 공백 구간입니다. 신규 단타를 멈추고 오전 보유분 익절·트레일링 관리에 집중하세요.";
-        } else {
-          badgeText = `🔴 NO-TRADE · ${total}점 (단타 매매 휴식·현금 방어)`;
-          badgeCls = "rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200";
-          lightColor = "rose";
-          summaryHeadline = "수급 불균형 또는 장중 거래량 공백 구간입니다. 무리한 단타를 멈추고 관망하세요.";
-        }
-      } else if (total < 75) {
+      if (isCrashRegime || total < profileCfg.selCut) {
+        grade = "NO-TRADE";
+        badgeText = `🔴 NO-TRADE · ${total}점 (${profileCfg.label} · 휴식/방어)`;
+        badgeCls = "rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200";
+        lightColor = "rose";
+        summaryHeadline = isCrashRegime
+          ? `[${profileCfg.label}] 시트 ⑥ 급락 경계 감지(${total}점)! 무리한 단타·추격 매수를 멈추고 현금 방어와 핵심 지지선 확인에 집중하세요.`
+          : `[${profileCfg.label}] 수급 불균형·기준 미달(${total}점 < ${profileCfg.selCut}점) 구간입니다. 무리한 단타를 멈추고 관망하세요.`;
+      } else if (resolvedSession === "MID") {
         grade = "SELECTIVE";
-        badgeText = `🟡 SELECTIVE · ${total}점 (주도 섹터 대장주만 선별 단타)`;
+        badgeText = `🟡 휴식 권장 · ${total}점 (11:00~14:00 점심장 신규 단타 자제)`;
         badgeCls = "rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-200";
         lightColor = "amber";
-        summaryHeadline = "전반적 추격 매수는 금물이며, 거래대금 1,000억↑ 대장주의 첫 눌림목·지정가 타점만 소액 분할로 공략하세요.";
+        summaryHeadline = "점심장 거래대금 공백 구간입니다. 신규 단타를 멈추고 오전 보유분 익절·트레일링 관리에 집중하세요.";
+      } else if (total < profileCfg.goCut) {
+        grade = "SELECTIVE";
+        badgeText = `🟡 SELECTIVE · ${total}점 (${profileCfg.label} · 대장주 선별)`;
+        badgeCls = "rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-200";
+        lightColor = "amber";
+        summaryHeadline = `[${profileCfg.label}] 선별 대응 구간(${total}점 · ${profileCfg.goCut}점↑ GO) — ${dtTopNames ? `${dtTopNames} 등 ` : ""}거래대금 상위 대장주 첫 눌림목만 소액 분할로 공략하세요.`;
       }
 
       const factors = [
         { label: "① 시장 국면·지수 추세", score: f1, max: 25, desc: f1Desc },
-        { label: "② 외인·기관 수급 동조", score: f2, max: 25, desc: f2Desc },
+        { label: "② 수급·핵심종목 강도", score: f2, max: 25, desc: f2Desc },
         { label: "③ 장중 윗꼬리·변동성", score: f3, max: 20, desc: f3Desc },
         { label: "④ 주도 섹터·거래대금", score: f4, max: 15, desc: f4Desc },
         { label: "⑤ 당일 이벤트 안전도", score: f5, max: 15, desc: f5Desc }
       ];
 
-      const picks = (state.dtPicks && state.dtPicks.length) ? state.dtPicks : [];
-      const themePicks = (state.dtThemePicks && state.dtThemePicks.length) ? state.dtThemePicks : [];
-      const avoids = (state.dtAvoids && state.dtAvoids.length) ? state.dtAvoids : [];
+      const latestSheetTime = state.dtUpdatedAt || (briefs[0] && briefs[0].updated) || "2026-12-05 20:19";
+
+      // 섹션별 전용 실시간 거래 신호등 ① 대형주·속보 TOP 4 / ② 초고변동성 테마주 TOP 4
+      const pickNums = picks.map(p => {
+        const m = String(p.score || "").match(/(\d{1,3})/);
+        return m ? Number(m[1]) : null;
+      }).filter(v => v !== null && !Number.isNaN(v));
+      const avgPickScore = pickNums.length ? Math.round(pickNums.reduce((a, b) => a + b, 0) / pickNums.length) : avgBriefScore;
+
+      const largeW = riskProfile === "DEFENSIVE" ? [45, 25, 20, 10] : riskProfile === "AGGRESSIVE" ? [25, 35, 15, 25] : [35, 35, 15, 15];
+      const largeRaw = Math.round((f1 / 25) * largeW[0] + (f2 / 25) * largeW[1] + (f5 / 15) * largeW[2] + (Math.min(100, avgPickScore) / 100) * largeW[3]);
+      const largeScore = Math.max(0, Math.min(100, largeRaw + sessionBonus));
+      let largeCapSignal;
+      if (isCrashRegime || largeScore < profileCfg.selCut) {
+        largeCapSignal = {
+          grade: "NO-TRADE",
+          score: largeScore,
+          label: "🔴 오늘 거래 패스",
+          reason: isCrashRegime
+            ? `시트 ⑥ 급락·사이드카 경계 (${profileCfg.label}) — 대형주 지수 동조 하락 위험, 현금 방어 우선`
+            : `기준 미달(${largeScore}점 < ${profileCfg.selCut}점) — 대형주 단타 휴식 및 지지선 확인 대기`
+        };
+      } else if (resolvedSession === "MID" || largeScore < profileCfg.goCut) {
+        largeCapSignal = {
+          grade: "SELECTIVE",
+          score: largeScore,
+          label: "🟡 소액 눌림 선별",
+          reason: resolvedSession === "MID"
+            ? "점심장 거래량 공백 — 신규 진입 자제, 오전 보유분 관리만"
+            : `${profileCfg.label} 선별 구간(${profileCfg.goCut}점↑ GO) — 속보 1~2대장주 첫 눌림 30% 소액 분할만`
+        };
+      } else {
+        largeCapSignal = {
+          grade: "GO",
+          score: largeScore,
+          label: "🟢 오늘 거래 GO",
+          reason: `${profileCfg.label} 기준 통과 — 대형주 속보 눌림목 2분할 정상 대응 가능`
+        };
+      }
+
+      const themeW = riskProfile === "DEFENSIVE" ? [35, 20, 30, 15] : riskProfile === "AGGRESSIVE" ? [25, 45, 15, 15] : [35, 30, 20, 15];
+      const themeRaw = Math.round((f3 / 20) * themeW[0] + (f4 / 15) * themeW[1] + (f1 / 25) * themeW[2] + (f5 / 15) * themeW[3] - (isSidecarOrShock ? profileCfg.shockPen : 0));
+      const themeScore = Math.max(0, Math.min(100, themeRaw + sessionBonus));
+      let themeSignal;
+      if (isCrashRegime || themeScore < profileCfg.selCut) {
+        themeSignal = {
+          grade: "NO-TRADE",
+          score: themeScore,
+          label: "🔴 오늘 거래 패스",
+          reason: isCrashRegime
+            ? `투매·윗꼬리 급변동 구간 (${profileCfg.label}) — 초고변동성 테마 단타 전면 휴식 (강제 손절 위험)`
+            : `기준 미달(${themeScore}점 < ${profileCfg.selCut}점) — 3대 필터 충족 전까지 테마 단타 보류`
+        };
+      } else if (resolvedSession === "MID" || themeScore < profileCfg.goCut) {
+        themeSignal = {
+          grade: "SELECTIVE",
+          score: themeScore,
+          label: "🟡 소액 스캘핑 선별",
+          reason: resolvedSession === "MID"
+            ? "점심장 호가 공백 — 테마주 신규 스캘핑 금지, 오후장 대기"
+            : `${profileCfg.label} 선별 구간(${profileCfg.goCut}점↑ GO) — 3대 필터 통과 대장주 1종목만 20~30% 소액·칼손절`
+        };
+      } else {
+        themeSignal = {
+          grade: "GO",
+          score: themeScore,
+          label: "🟢 오늘 거래 GO",
+          reason: `${profileCfg.label} 기준 통과 — 거래대금·섹터 동반 강세 확인, 09:15 이후 VWAP 첫 눌림 공략`
+        };
+      }
 
       return {
         total, rawTotal, sessionBonus, sessionLabel, sessionRule, resolvedSession, autoTimeNote,
         orderType: prof.orderType, positionCap: prof.positionCap, doList: prof.doList, dontList: prof.dontList,
         grade, badgeText, badgeCls, lightColor, summaryHeadline, factors, picks, themePicks, avoids,
-        updatedAt: state.dtUpdatedAt || "2026-12-03 14:45",
-        liveSynced: !!state.dtLiveSynced
+        largeCapSignal, themeSignal, riskProfile, profileCfg,
+        updatedAt: latestSheetTime,
+        liveSynced: !!(state.dtLiveSynced || state.isLiveSynced)
       };
+    }
+
+    function snapKrxTick(val) {
+      const p = Math.max(0, Number(val) || 0);
+      if (!p) return 0;
+      let tick = 1;
+      if (p < 2000) tick = 1;
+      else if (p < 5000) tick = 5;
+      else if (p < 20000) tick = 10;
+      else if (p < 50000) tick = 50;
+      else if (p < 200000) tick = 100;
+      else if (p < 500000) tick = 500;
+      else tick = 1000;
+      return Math.round(p / tick) * tick;
+    }
+
+    function fmtKrxRange(low, high) {
+      const a = snapKrxTick(low);
+      const b = snapKrxTick(high);
+      if (!a || !b) return "-";
+      return a === b ? `${a.toLocaleString()}원` : `${Math.min(a, b).toLocaleString()}~${Math.max(a, b).toLocaleString()}원`;
+    }
+
+    function computeRealisticSessionTact(item, isTheme, resolvedSession, tradeStyle) {
+      const price = Number(item.price) || 0;
+      const style = tradeStyle || getDtTradeStyle();
+      const tagStr = `${item.tag || ""} ${item.theme || ""}`;
+      const hasBadNews = /CB|전환사채|유상증자|패스|거래정지|환기/.test(tagStr);
+
+      // 시간대별 미세 보정(장초·점심엔 살짝 더 깊은 눌림, 종가·애프터엔 타이트하게)
+      const sessShift = resolvedSession === "MID" ? -0.008 : resolvedSession === "OPEN_SHOOT" ? -0.004 : (resolvedSession === "CLOSE" || resolvedSession === "AFTER") ? 0.003 : 0;
+      const sessLabelMap = {
+        PRE: "프리(08:00)", OPEN_SHOOT: "장초(08:50)", GOLDEN: "골든(09:15)",
+        MID: "점심(11:00)", CLOSE: "종가(14:00)", AFTER: "애프터(15:40)"
+      };
+      const sessShort = sessLabelMap[resolvedSession] || "골든(09:15)";
+
+      // 4대 실전 데이트레이딩 매매별 현실 타점 프리셋 (대형주 vs 초고변동성 테마주)
+      const styleMap = {
+        SCALP: isTheme
+          ? { label: `⚡ 스캘핑 · ${sessShort}`, e1Label: "1차 초단타(40%)", e2Label: "2차 짧게(60%)", e1: [-0.012, -0.006], e2: [-0.022, -0.015], tp: [0.018, 0.030], sl: -0.025, tip: "3~10분 회전 · 호가창 체결강도 120%↑ 확인 후 즉각 분할익절" }
+          : { label: `⚡ 스캘핑 · ${sessShort}`, e1Label: "1차 초단타(40%)", e2Label: "2차 짧게(60%)", e1: [-0.008, -0.004], e2: [-0.014, -0.010], tp: [0.012, 0.020], sl: -0.016, tip: "호가 공백 없는 구간 1~2% 짧게 회전 · 1분 불타기 금지" },
+        PULLBACK: isTheme
+          ? { label: `🎯 눌림목(VWAP) · ${sessShort}`, e1Label: "1차 체결(30%)", e2Label: "2차 눌림(70%)", e1: [-0.018, -0.009], e2: [-0.038, -0.024], tp: [0.035, 0.058], sl: -0.045, tip: "5분봉 VWAP·라운드피겨 첫 눌림 2분할 · 익절 50% 선확보" }
+          : { label: `🎯 눌림목(VWAP) · ${sessShort}`, e1Label: "1차 체결(30%)", e2Label: "2차 눌림(70%)", e1: [-0.013, -0.006], e2: [-0.024, -0.016], tp: [0.024, 0.038], sl: -0.028, tip: "외인·기관 수급 유지 시 5분봉 VWAP 지지 2분할 진입" },
+        BREAKOUT: isTheme
+          ? { label: `🚀 돌파매매 · ${sessShort}`, e1Label: "1차 돌파(30%)", e2Label: "2차 리테스트(70%)", e1: [0.006, 0.015], e2: [-0.006, 0.003], tp: [0.050, 0.085], sl: -0.020, tip: "전고·당일고점 거래량 2배 돌파 시 진입 · 돌파선 이탈 즉시 칼컷" }
+          : { label: `🚀 돌파매매 · ${sessShort}`, e1Label: "1차 돌파(30%)", e2Label: "2차 리테스트(70%)", e1: [0.004, 0.010], e2: [-0.004, 0.002], tp: [0.032, 0.052], sl: -0.015, tip: "박스 상단 돌파 직후 소액 선진입 · 돌파선 안착 시 2차 추가" },
+        CLOSING: isTheme
+          ? { label: `🌆 종가베팅 · ${sessShort}`, e1Label: "1차 종베(40%)", e2Label: "2차 지지(60%)", e1: [-0.015, -0.007], e2: [-0.030, -0.020], tp: [0.035, 0.060], sl: -0.035, tip: "14:20~15:15 고가권 유지·프로그램 순매수 시만 · 익일 시초 갭익절" }
+          : { label: `🌆 종가베팅 · ${sessShort}`, e1Label: "1차 종베(40%)", e2Label: "2차 지지(60%)", e1: [-0.010, -0.004], e2: [-0.020, -0.012], tp: [0.022, 0.038], sl: -0.024, tip: "오후장 당일 시가·VWAP 상단 안착 종목만 분할 · 익일 오전 정리" }
+      };
+      const st = styleMap[style] || styleMap.PULLBACK;
+
+      if (!price) {
+        return {
+          sessionTag: hasBadNews ? "⚠️ CB·악재 공시 — 진입 패스 권고" : st.label,
+          e1Label: st.e1Label, e2Label: st.e2Label,
+          entry1: item.entry || "시초 눌림 -1~-2%",
+          entry2: "지지선 -2.5~-4%",
+          tp: item.tp || "+3~+5% 분할",
+          sl: item.sl || "직전 저점 이탈",
+          tip: st.tip,
+          hasBadNews
+        };
+      }
+
+      const adj = style === "BREAKOUT" ? 0 : sessShift;
+      return {
+        sessionTag: hasBadNews ? "⚠️ CB·악재 공시 — 진입 패스 권고" : st.label,
+        e1Label: st.e1Label,
+        e2Label: st.e2Label,
+        entry1: hasBadNews ? `패스 권고 (관찰 ${fmtKrxRange(price * 0.93, price * 0.955)})` : fmtKrxRange(price * (1 + st.e1[0] + adj), price * (1 + st.e1[1] + adj)),
+        entry2: fmtKrxRange(price * (1 + st.e2[0] + adj), price * (1 + st.e2[1] + adj)),
+        tp: fmtKrxRange(price * (1 + st.tp[0]), price * (1 + st.tp[1])),
+        sl: `${snapKrxTick(price * (1 + st.sl + (adj < 0 ? adj * 0.5 : 0))).toLocaleString()}원 이탈`,
+        tip: st.tip,
+        hasBadNews
+      };
+    }
+
+    function renderSectionTrafficPillHtml(secSig) {
+      const isG = secSig.grade === "GO";
+      const isS = secSig.grade === "SELECTIVE";
+      const isN = secSig.grade === "NO-TRADE";
+      const wrapCls = isG
+        ? "border-emerald-400/50 bg-emerald-950/50 text-emerald-200"
+        : isS
+          ? "border-amber-400/50 bg-amber-950/50 text-amber-200"
+          : "border-rose-400/55 bg-rose-950/60 text-rose-200";
+      return `
+        <div class="flex flex-wrap items-center gap-2 rounded-xl border px-2.5 py-1.5 ${wrapCls}">
+          <div class="flex items-center gap-1 rounded-full bg-slate-950/80 px-2 py-0.5 border border-slate-800">
+            <span class="h-2.5 w-2.5 rounded-full ${isN ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-rose-950/60"}"></span>
+            <span class="h-2.5 w-2.5 rounded-full ${isS ? "bg-amber-400 shadow-[0_0_8px_#fbbf24]" : "bg-amber-950/60"}"></span>
+            <span class="h-2.5 w-2.5 rounded-full ${isG ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-emerald-950/60"}"></span>
+          </div>
+          <span class="text-[11px] font-extrabold">${escapeHtml(secSig.label)} (${secSig.score}점)</span>
+          <span class="text-[10px] opacity-90">${escapeHtml(secSig.reason)}</span>
+        </div>
+      `;
+    }
+
+    function getCardTradeBadgeHtml(item, secSig, avoids) {
+      const nm = String(item.name || "");
+      const txt = `${item.tag || ""} ${item.theme || ""} ${item.score || ""}`;
+      const isAvoid = (avoids || []).some(a => a.name && nm.includes(a.name));
+      const isBadNews = /CB|전환사채|유상증자|패스|거래정지|환기/.test(txt);
+      const isHedge = /인버스|방어|헤지|선물|금|달러|안전/.test(txt);
+      if (isAvoid || isBadNews) {
+        return `<span class="inline-flex items-center gap-1 rounded-full border border-rose-500/50 bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-200">🔴 ${isBadNews ? "악재·패스" : "회피·패스"}</span>`;
+      }
+      if (secSig.grade === "NO-TRADE") {
+        if (isHedge) {
+          return `<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-200">🟡 방어·관찰</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 rounded-full border border-rose-500/50 bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-200">🔴 오늘 패스</span>`;
+      }
+      if (secSig.grade === "SELECTIVE") {
+        return `<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-200">🟡 소액 눌림</span>`;
+      }
+      const numM = String(item.score || "").match(/(\d{1,3})/);
+      const sc = numM ? Number(numM[1]) : 75;
+      if (sc >= 75) {
+        return `<span class="inline-flex items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-200">🟢 거래 GO</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-200">🟡 눌림 선별</span>`;
     }
 
     function renderDayTradeTrafficWidget() {
@@ -3867,6 +4247,13 @@
         btn.className = on
           ? "dt-session-btn rounded-lg bg-amber-500 px-2 py-1 text-slate-950 font-extrabold"
           : "dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white";
+      });
+      const activeProfile = getDtRiskProfile();
+      document.querySelectorAll(".dt-profile-btn").forEach(btn => {
+        const on = btn.dataset.dtProfile === activeProfile;
+        btn.className = on
+          ? "dt-profile-btn rounded-lg bg-indigo-500 px-2 py-1 text-white font-extrabold"
+          : "dt-profile-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white";
       });
 
       bodyEl.classList.toggle("hidden", !state.showDayTradeCard);
@@ -3927,7 +4314,7 @@
           <div class="lg:col-span-7 rounded-xl border border-slate-800 bg-slate-950/85 p-3.5 flex flex-col justify-between gap-2.5">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-bold text-slate-300">
-                <span>📊 데이트레이딩 5대 팩터 실시간 채점표 (75↑ GO · 55~74 SELECTIVE · 54↓ NO-TRADE)</span>
+                <span>📊 데이트레이딩 5대 팩터 실시간 채점표 (${escapeHtml(sig.profileCfg.label)} · ${sig.profileCfg.goCut}↑ GO · ${sig.profileCfg.selCut}↑ SELECTIVE)</span>
                 ${syncTagHtml}
               </div>
               <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -3967,11 +4354,58 @@
                 </div>
               </div>
             </div>
+            <!-- 🛡️ 오늘의 매매원칙 실행 가드레일 (KST 일자별 자동 초기화) -->
+            ${(() => {
+              const gState = loadDtGuardrails();
+              const gDone = gState.filter(Boolean).length;
+              const gItems = ["진입·익절·손절가 사전 확정", "시초 +4%↑·1분 불타기 금지", "일일 손실 -2% 시 매매 종료"];
+              return `
+                <div class="rounded-xl border border-amber-400/30 bg-amber-950/15 px-3 py-2">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="text-[11px] font-extrabold text-amber-200">🛡️ 오늘의 매매원칙 3대 가드레일 (진입 전 체크)</span>
+                    <span id="dtGuardrailCount" class="text-[10px] font-extrabold ${gDone === 3 ? "text-emerald-300" : "text-amber-300"}">${gDone} / 3 확인</span>
+                  </div>
+                  <div class="mt-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 text-[10px]">
+                    ${gItems.map((txt, idx) => `
+                      <label class="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2 py-1.5 cursor-pointer hover:border-amber-400/50">
+                        <input type="checkbox" class="dt-guardrail-chk accent-amber-400" data-guard-idx="${idx}" ${gState[idx] ? "checked" : ""} />
+                        <span class="${gState[idx] ? "line-through text-slate-400" : "text-slate-200"}">${txt}</span>
+                      </label>
+                    `).join("")}
+                  </div>
+                </div>
+              `;
+            })()}
           </div>
         </div>
 
+        <!-- 🎯 데이트레이딩 전용 실제 매매별 타점 선택 바 (속보 TOP 4 & 테마주 TOP 4 동시 연동) -->
+        ${(() => {
+          const curStyle = getDtTradeStyle();
+          const styleBtns = [
+            { id: "SCALP", label: "⚡ 스캘핑(초단타)", desc: "1~3% 짧은 회전 · 칼손절" },
+            { id: "PULLBACK", label: "🎯 눌림목(VWAP)", desc: "5분봉 VWAP 첫 눌림 2분할" },
+            { id: "BREAKOUT", label: "🚀 돌파매매", desc: "전고 돌파 1차 + 리테스트 2차" },
+            { id: "CLOSING", label: "🌆 종가베팅", desc: "14:20~15:15 지지 안착 · 익일 갭익절" }
+          ];
+          const curMeta = styleBtns.find(b => b.id === curStyle) || styleBtns[1];
+          return `
+            <div class="rounded-xl border border-cyan-500/35 bg-gradient-to-r from-slate-950/95 via-cyan-950/20 to-slate-950/95 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full bg-cyan-500/20 border border-cyan-400/50 px-2 py-0.5 text-[10px] font-extrabold text-cyan-200">🎯 데이 매매별 현실 타점</span>
+                <span class="text-[11px] font-bold text-slate-200">${curMeta.label} <span class="text-slate-400 font-normal">· ${curMeta.desc} (아래 속보·테마 TOP 4 동시 적용)</span></span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${styleBtns.map(b => `
+                  <button type="button" data-dt-tstyle="${b.id}" class="dt-tstyle-btn rounded-lg border px-2 py-1 text-[10px] font-extrabold transition ${curStyle === b.id ? "border-cyan-400 bg-cyan-500/25 text-cyan-100" : "border-slate-700 bg-slate-900 text-slate-300 hover:text-white"}">${b.label}</button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        })()}
+
         <!-- 하단: 시트 '⑩ 데이트레이딩 추천' 자동 연동 (속보 TOP 4 & 테마단타 TOP 4 & 회피주의) -->
-        <div class="rounded-xl border border-emerald-500/30 bg-slate-950/90 p-3 space-y-2.5">
+        <div class="rounded-xl border ${sig.largeCapSignal.grade === "GO" ? "border-emerald-500/35" : sig.largeCapSignal.grade === "SELECTIVE" ? "border-amber-500/35" : "border-rose-500/40"} bg-slate-950/90 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-extrabold text-white">🚨 실시간 시트 연동</span>
@@ -3981,6 +4415,7 @@
               <span>시트 '⑩ 데이트레이딩 추천' 자동 반영 (${escapeHtml(sig.updatedAt)})</span>
             </div>
           </div>
+          ${renderSectionTrafficPillHtml(sig.largeCapSignal)}
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
             ${sig.picks.map(p => {
               const isExp = state.dtExpandedPick === p.sym;
@@ -3989,14 +4424,25 @@
                 <div>
                   <div class="flex items-center justify-between gap-1">
                     <span class="text-xs font-extrabold text-white">${escapeHtml(p.name)}</span>
-                    <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-emerald-200">${escapeHtml(String(p.score).includes("점") ? p.score : `${p.score}점`)}</span>
+                    <div class="flex items-center gap-1">
+                      ${getCardTradeBadgeHtml(p, sig.largeCapSignal, sig.avoids)}
+                      <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 font-mono text-[10px] font-extrabold text-emerald-200">${escapeHtml(String(p.score).includes("점") ? p.score : `${p.score}점`)}</span>
+                    </div>
                   </div>
-                  <div class="mt-0.5 font-mono text-[11px] font-bold text-sky-300">${Number(p.price || 0).toLocaleString()}원 · <span class="text-[10px] text-amber-200">${escapeHtml(p.tag)}</span></div>
-                  <div class="mt-1.5 space-y-0.5 text-[10px] text-slate-300">
-                    <div>🎯 <span class="text-slate-400">눌림 진입:</span> <strong class="text-emerald-300">${escapeHtml(p.entry)}</strong></div>
-                    <div>💰 <span class="text-slate-400">1차 익절:</span> <strong class="text-amber-300">${escapeHtml(p.tp)}</strong></div>
-                    <div>🛡️ <span class="text-slate-400">손절 기준:</span> <strong class="text-rose-300">${escapeHtml(p.sl)}</strong></div>
-                  </div>
+                  ${(() => {
+                    const rt = computeRealisticSessionTact(p, false, sig.resolvedSession, getDtTradeStyle());
+                    return `
+                      <div class="mt-0.5 font-mono text-[11px] font-bold text-sky-300">${Number(p.price || 0).toLocaleString()}원 · <span class="text-[10px] text-amber-200">${escapeHtml(p.tag)}</span></div>
+                      <div class="mt-1 inline-block rounded bg-sky-500/15 border border-sky-400/30 px-1.5 py-0.5 text-[9px] font-bold text-sky-200">${escapeHtml(rt.sessionTag)}</div>
+                      <div class="mt-1 space-y-0.5 text-[10px] text-slate-300">
+                        <div>🎯 <span class="text-slate-400">${escapeHtml(rt.e1Label)}:</span> <strong class="text-emerald-300">${escapeHtml(rt.entry1)}</strong></div>
+                        <div>📌 <span class="text-slate-400">${escapeHtml(rt.e2Label)}:</span> <strong class="text-cyan-300">${escapeHtml(rt.entry2)}</strong></div>
+                        <div>💰 <span class="text-slate-400">1차 익절:</span> <strong class="text-amber-300">${escapeHtml(rt.tp)}</strong></div>
+                        <div>🛡️ <span class="text-slate-400">칼손절:</span> <strong class="text-rose-300">${escapeHtml(rt.sl)}</strong></div>
+                      </div>
+                      <div class="mt-1 text-[9px] leading-snug text-slate-400">💡 ${escapeHtml(rt.tip)}</div>
+                    `;
+                  })()}
                 </div>
                 <div class="space-y-1 border-t border-slate-800 pt-1.5">
                   <button type="button" data-dt-toggle-pick="${escapeHtml(p.sym)}" class="w-full rounded-lg border px-2 py-1 text-[10px] font-extrabold transition ${isExp ? "border-sky-400/60 bg-sky-500/25 text-sky-100" : "border-sky-500/35 bg-sky-500/10 text-sky-200 hover:bg-sky-500/20"}">${isExp ? "📋 분할주문표 접기 ▴" : "📋 상세 펼치기 (분할주문표) ▾"}</button>
@@ -4032,7 +4478,7 @@
           })()}
 
           <!-- 🔥 초고변동성 단타 테마주 TOP 4 -->
-          <div class="rounded-xl border border-fuchsia-500/35 bg-gradient-to-br from-slate-950/95 to-fuchsia-950/20 p-3 space-y-2.5">
+          <div class="rounded-xl border ${sig.themeSignal.grade === "GO" ? "border-emerald-500/35" : sig.themeSignal.grade === "SELECTIVE" ? "border-amber-500/35" : "border-rose-500/45"} bg-gradient-to-br from-slate-950/95 to-fuchsia-950/20 p-3 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="rounded-full bg-fuchsia-500 px-2 py-0.5 text-[10px] font-extrabold text-white">🔥 초고변동성 단타</span>
@@ -4040,6 +4486,7 @@
               </div>
               <span class="text-[10px] text-fuchsia-200/80">3대 필터(재료·동반강세·거래대금 1,000억↑) 통과 후보</span>
             </div>
+            ${renderSectionTrafficPillHtml(sig.themeSignal)}
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               ${(sig.themePicks || []).map(tp => {
                 const isExp = state.dtExpandedTheme === tp.sym;
@@ -4048,14 +4495,25 @@
                   <div>
                     <div class="flex items-center justify-between gap-1">
                       <span class="text-xs font-extrabold text-white">${escapeHtml(tp.name)}</span>
-                      <span class="rounded bg-fuchsia-500/20 border border-fuchsia-400/40 px-1.5 py-0.5 text-[10px] font-extrabold text-fuchsia-200">${escapeHtml(tp.theme)}</span>
+                      <div class="flex items-center gap-1">
+                        ${getCardTradeBadgeHtml(tp, sig.themeSignal, sig.avoids)}
+                        <span class="rounded bg-fuchsia-500/20 border border-fuchsia-400/40 px-1.5 py-0.5 text-[10px] font-extrabold text-fuchsia-200">${escapeHtml(tp.theme)}</span>
+                      </div>
                     </div>
-                    <div class="mt-0.5 font-mono text-[11px] font-bold text-sky-300">${Number(tp.price || 0).toLocaleString()}원 · <span class="text-[10px] text-amber-200">${escapeHtml(tp.tag)}</span></div>
-                    <div class="mt-1.5 space-y-0.5 text-[10px] text-slate-300">
-                      <div>🎯 <span class="text-slate-400">눌림 진입:</span> <strong class="text-emerald-300">${escapeHtml(tp.entry)}</strong></div>
-                      <div>💰 <span class="text-slate-400">1차 익절:</span> <strong class="text-amber-300">${escapeHtml(tp.tp)}</strong></div>
-                      <div>🛡️ <span class="text-slate-400">칼손절:</span> <strong class="text-rose-300">${escapeHtml(tp.sl)}</strong></div>
-                    </div>
+                    ${(() => {
+                      const rt = computeRealisticSessionTact(tp, true, sig.resolvedSession, getDtTradeStyle());
+                      return `
+                        <div class="mt-0.5 font-mono text-[11px] font-bold text-sky-300">${Number(tp.price || 0).toLocaleString()}원 · <span class="text-[10px] text-amber-200">${escapeHtml(tp.tag)}</span></div>
+                        <div class="mt-1 inline-block rounded ${rt.hasBadNews ? "bg-rose-500/20 border-rose-400/40 text-rose-200" : "bg-fuchsia-500/15 border-fuchsia-400/30 text-fuchsia-200"} border px-1.5 py-0.5 text-[9px] font-bold">${escapeHtml(rt.sessionTag)}</div>
+                        <div class="mt-1 space-y-0.5 text-[10px] text-slate-300">
+                          <div>🎯 <span class="text-slate-400">${escapeHtml(rt.e1Label)}:</span> <strong class="${rt.hasBadNews ? "text-rose-300" : "text-emerald-300"}">${escapeHtml(rt.entry1)}</strong></div>
+                          <div>📌 <span class="text-slate-400">${escapeHtml(rt.e2Label)}:</span> <strong class="text-cyan-300">${escapeHtml(rt.entry2)}</strong></div>
+                          <div>💰 <span class="text-slate-400">1차 익절:</span> <strong class="text-amber-300">${escapeHtml(rt.tp)}</strong></div>
+                          <div>🛡️ <span class="text-slate-400">칼손절:</span> <strong class="text-rose-300">${escapeHtml(rt.sl)}</strong></div>
+                        </div>
+                        <div class="mt-1 text-[9px] leading-snug text-slate-400">💡 ${escapeHtml(rt.tip)}</div>
+                      `;
+                    })()}
                   </div>
                   <div class="space-y-1 border-t border-slate-800 pt-1.5">
                     <button type="button" data-dt-toggle-theme="${escapeHtml(tp.sym)}" class="w-full rounded-lg border px-2 py-1 text-[10px] font-extrabold transition ${isExp ? "border-fuchsia-400/70 bg-fuchsia-500/30 text-fuchsia-100" : "border-fuchsia-500/35 bg-fuchsia-500/10 text-fuchsia-200 hover:bg-fuchsia-500/20"}">${isExp ? "📋 분할주문표 접기 ▴" : "📋 상세 펼치기 (분할주문표) ▾"}</button>
@@ -4098,6 +4556,30 @@
           </div>
         </div>
       `;
+
+      bodyEl.querySelectorAll("button.dt-tstyle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setDtTradeStyle(btn.dataset.dtTstyle || "PULLBACK");
+          renderDayTradeTrafficWidget();
+        });
+      });
+
+      bodyEl.querySelectorAll("input.dt-guardrail-chk").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const gState = loadDtGuardrails();
+          const idx = Number(chk.dataset.guardIdx);
+          if (idx >= 0 && idx < 3) gState[idx] = chk.checked;
+          saveDtGuardrails(gState);
+          const done = gState.filter(Boolean).length;
+          const cntEl = document.getElementById("dtGuardrailCount");
+          if (cntEl) {
+            cntEl.textContent = `${done} / 3 확인`;
+            cntEl.className = `text-[10px] font-extrabold ${done === 3 ? "text-emerald-300" : "text-amber-300"}`;
+          }
+          const span = chk.nextElementSibling;
+          if (span) span.className = chk.checked ? "line-through text-slate-400" : "text-slate-200";
+        });
+      });
 
       bodyEl.querySelectorAll("button[data-dt-open-brief]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -7088,19 +7570,60 @@
         }
         if (rT.ok) {
           const tRows = parseCsvRows(await rT.text());
-          const reg = tRows.flat().find(c => c.includes("상승장") || c.includes("혼조장") || c.includes("약세장"));
-          if (reg) state.marketRegime = reg;
+          const reg = tRows.flat().find(c => {
+            const s = String(c || "").trim();
+            return s.length >= 6 && !/^종목명|^구분|^섹터명/.test(s) && /🔴|🟡|🟢|상승장|혼조장|약세장|급락|경계|사이드카|현금\s*비중|하락장|강세장/.test(s);
+          });
+          if (reg) state.marketRegime = reg.trim();
           const tIdx = tRows.findIndex(r => r.some(c => c.includes("종목명")) && r.some(c => c.includes("점수") || c.includes("RSI")));
           if (tIdx >= 0) {
             const h = tRows[tIdx], col = ks => h.findIndex(c => ks.some(k => c.includes(k)));
             const ts = [];
             for (let i = tIdx + 1; i < tRows.length; i++) {
               const r = tRows[i], name = r[col(["종목명"])] || "";
-              if (!name || name.includes("섹터명") || name.includes("ETF")) break;
+              if (!name || name.includes("섹터명") || name.includes("섹터 ETF")) break;
               const tSym = (r[col(["티커", "심볼"])] || "").trim().toUpperCase();
-              ts.push({ name: normalizeStockName(tSym, name), symbol: tSym, price: cleanNum(r[col(["현재가"])]), score: r[col(["점수", "총점"])] || "-", verdict: r[col(["판정", "의견"])] || "-", rsi: r[col(["RSI"])] || "-", bb: r[col(["볼린저", "%B"])] || "-", vol: r[col(["거래량"])] || "-" });
+              const ma20Col = col(["20일", "MA20"]);
+              const ma60Col = col(["60일", "MA60"]);
+              const pos52Col = col(["52주"]);
+              ts.push({
+                name: normalizeStockName(tSym, name),
+                symbol: tSym,
+                price: cleanNum(r[col(["현재가"])]),
+                ma20: ma20Col >= 0 ? cleanNum(r[ma20Col]) : 0,
+                ma60: ma60Col >= 0 ? cleanNum(r[ma60Col]) : 0,
+                pos52: pos52Col >= 0 ? cleanNum(r[pos52Col]) : 0,
+                score: r[col(["점수", "총점"])] || "-",
+                verdict: r[col(["판정", "의견"])] || "-",
+                rsi: r[col(["RSI"])] || "-",
+                bb: r[col(["볼린저", "%B"])] || "-",
+                vol: r[col(["거래량"])] || "-"
+              });
             }
             if (ts.length) state.techScores = ts;
+          }
+          // ⑥ 시트 하단 8대 섹터 ETF 표가 존재하면 state.sectorEtfs도 실시간 갱신
+          const sIdx = tRows.findIndex(r => r.some(c => c.includes("섹터명")) && r.some(c => c.includes("ETF") || c.includes("강도") || c.includes("상태")));
+          if (sIdx >= 0) {
+            const sh = tRows[sIdx], scol = ks => sh.findIndex(c => ks.some(k => c.includes(k)));
+            const parsedSecs = [];
+            for (let i = sIdx + 1; i < tRows.length; i++) {
+              const r = tRows[i];
+              const sName = (scol(["섹터명"]) >= 0 ? r[scol(["섹터명"])] : "").trim();
+              if (!sName) continue;
+              const etfName = (scol(["ETF", "대표"]) >= 0 ? r[scol(["ETF", "대표"])] : "").trim();
+              const sPrice = scol(["현재가"]) >= 0 ? cleanNum(r[scol(["현재가"])]) : 0;
+              const sStatus = (scol(["상태", "판정", "강도"]) >= 0 ? r[scol(["상태", "판정", "강도"])] : "").trim();
+              const baseSec = INITIAL_SECTOR_ETFS.find(x => x.sector.includes(sName.slice(0, 2)) || (etfName && x.etf.includes(etfName.slice(0, 4))));
+              parsedSecs.push({
+                ...(baseSec || { sector: sName, etf: etfName || sName, ticker: "", price: sPrice, chgPct: 0, status: sStatus || "보합" }),
+                sector: sName,
+                etf: etfName || (baseSec ? baseSec.etf : sName),
+                price: sPrice || (baseSec ? baseSec.price : 0),
+                status: sStatus || (baseSec ? baseSec.status : "보합")
+              });
+            }
+            if (parsedSecs.length) state.sectorEtfs = parsedSecs;
           }
         }
         if (rB.ok) {
@@ -7283,6 +7806,12 @@
       document.querySelectorAll(".dt-session-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.dtSessionMode = btn.dataset.dtSession || "AUTO";
+          renderDayTradeTrafficWidget();
+        });
+      });
+      document.querySelectorAll(".dt-profile-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setDtRiskProfile(btn.dataset.dtProfile || "BALANCED");
           renderDayTradeTrafficWidget();
         });
       });
@@ -7698,7 +8227,7 @@
       const setupAuto = () => {
         if (autoRefreshTimer) clearInterval(autoRefreshTimer);
         if (document.getElementById("autoRefresh30m").checked) {
-          autoRefreshTimer = setInterval(() => syncGoogleSheet(state.sheetUrl, true), 30 * 60 * 1000);
+          autoRefreshTimer = setInterval(() => syncGoogleSheet(state.sheetUrl, true), 10 * 60 * 1000);
         }
       };
       document.getElementById("autoRefresh30m").addEventListener("change", setupAuto);
