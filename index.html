@@ -224,24 +224,11 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-sm font-extrabold text-white">📅 오늘의 스윙 기간별 추천 · 매수근거 레이더</h2>
-            <span id="dtSignalBadge" class="rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200">신호등 실시간 계산 중...</span>
+            <span id="dtSignalBadge" class="rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-200">스윙 신호등 계산 중...</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <div class="flex flex-wrap items-center gap-0.5 rounded-xl border border-slate-700/80 bg-slate-950/80 p-0.5 text-[10px] font-bold">
-              <button type="button" data-dt-session="AUTO" class="dt-session-btn rounded-lg bg-amber-500 px-2 py-1 text-slate-950">시각 자동</button>
-              <button type="button" data-dt-session="PRE" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">08:00 프리(NXT)</button>
-              <button type="button" data-dt-session="OPEN_SHOOT" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">09:00 장초슈팅</button>
-              <button type="button" data-dt-session="GOLDEN" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">09:15 골든눌림</button>
-              <button type="button" data-dt-session="MID" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">11:00 점심휴식</button>
-              <button type="button" data-dt-session="CLOSE" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">14:00 종가베팅</button>
-              <button type="button" data-dt-session="AFTER" class="dt-session-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">15:40~20:00 애프터(NXT)</button>
-            </div>
-            <div class="flex items-center gap-0.5 rounded-xl border border-indigo-500/40 bg-slate-950/90 p-0.5 text-[10px] font-bold" title="신호등 판정 성향 전환">
-              <button type="button" data-dt-profile="DEFENSIVE" class="dt-profile-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">🛡️ 보수</button>
-              <button type="button" data-dt-profile="BALANCED" class="dt-profile-btn rounded-lg bg-indigo-500 px-2 py-1 text-white">⚖️ 균형</button>
-              <button type="button" data-dt-profile="AGGRESSIVE" class="dt-profile-btn rounded-lg px-2 py-1 text-slate-300 hover:text-white">🔥 공격</button>
-            </div>
-            <button id="toggleDayTradeCardBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-slate-800">신호등 접기</button>
+            <button type="button" onclick="if(typeof syncGoogleSheet==='function') syncGoogleSheet(state.sheetUrl || DEFAULT_SHEET_URL, false);" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/25">🔄 최신 추천 갱신</button>
+            <button id="toggleDayTradeCardBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-slate-800">레이더 접기</button>
           </div>
         </div>
         <div id="dayTradeTrafficBody" class="mt-3 space-y-3"></div>
@@ -5085,7 +5072,7 @@
           `;
         })()}
 
-        <!-- 하단: 시트 '⑩ 데이트레이딩 추천' 자동 연동 (속보 TOP 4 & 테마단타 TOP 4 & 회피주의) -->
+        <!-- 하단: 시트 '② 스윙 추천 TOP 8 & 회피 4' 자동 연동 (속보 TOP 4 & 테마단타 TOP 4 & 회피주의) -->
         <div class="rounded-xl border ${sig.largeCapSignal.grade === "GO" ? "border-emerald-500/35" : sig.largeCapSignal.grade === "SELECTIVE" ? "border-amber-500/35" : "border-rose-500/40"} bg-slate-950/90 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -5093,7 +5080,7 @@
               <span class="text-xs font-extrabold text-white">당일 대형주·속보 수급 직접 타점 TOP ${sig.picks.length}</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
-              <span>시트 '⑩ 데이트레이딩 추천' 자동 반영 (${escapeHtml(sig.updatedAt)})</span>
+              <span>시트 '② 스윙 추천 TOP 8 & 회피 4' 자동 반영 (${escapeHtml(sig.updatedAt)})</span>
             </div>
           </div>
           ${renderSectionTrafficPillHtml(sig.largeCapSignal)}
@@ -7157,6 +7144,7 @@
     }
 
     function renderPortfolio() {
+      if (typeof renderHoldingBuyThesis === "function") setTimeout(renderHoldingBuyThesis, 0);
       const tbody = document.getElementById("portfolioTableBody");
       const mobBox = document.getElementById("portfolioMobileCards");
       if (!state.portfolio.length) {
@@ -7569,8 +7557,8 @@
       if (!sel || !budgetEl || !styleEl) return;
 
       const sym = sel.value || "KRX:012450";
-      const rawStyle = styleEl.value || "SWING";
-      let style = rawStyle;
+      const rawStyle = styleEl.value || "SWING_MID";
+      let style = rawStyle === "SWING_SHORT" ? "PULLBACK" : rawStyle === "SWING_MID" ? "SWING" : rawStyle === "SWING_LONG" ? "POSITION" : rawStyle;
       let autoBestMeta = null;
       if (rawStyle === "BEST") {
         const stName = normalizeStockName(sym, "");
@@ -8457,7 +8445,7 @@
         safeSet(STORAGE_KEYS.lastSync, state.lastSyncedAt);
         document.getElementById("openSheetLink").href = state.sheetUrl;
         closeModal("sheetModal");
-        // ⑥ 기술적 진입 판정의 최신 현재가를 관심종목 가격에 보완 반영
+        // ④ 스윙 기술적 진입 판정의 최신 현재가를 관심종목 가격에 보완 반영
         if (state.techScores && state.techScores.length && state.watchlist && state.watchlist.length) {
           state.techScores.forEach(t => {
             const sym = String(t.symbol || "").trim().toUpperCase();
@@ -8520,7 +8508,11 @@
     async function syncNaverRealtimePrices(silent = false) {
       const proxyUrl = getNaverProxyUrl();
       if (!proxyUrl || !/^https:\/\/script\.google\.com\//i.test(proxyUrl)) {
-        if (!silent) showToast("먼저 시트 설정에 Google Apps Script 배포 URL을 입력해 주세요.");
+        if (typeof syncGoogleSheet === "function") {
+          await syncGoogleSheet(state.sheetUrl || DEFAULT_SHEET_URL, true);
+          if (!silent) showToast("구글 시트 최신 시세로 동기화했습니다 (Apps Script URL 미설정)");
+          return true;
+        }
         return false;
       }
       const codeSet = new Set();
@@ -9394,9 +9386,15 @@
       const badgeEl = document.getElementById('dtSignalBadge');
       if (!bodyEl) return;
 
-      if (badgeEl) {
-        badgeEl.className = 'rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200';
-        badgeEl.textContent = '스윙 기간별 · 대형·금현물 ETF 포함';
+      const toggleBtn = document.getElementById('toggleDayTradeCardBtn');
+      const isHidden = (typeof state !== 'undefined' && state.showDayTradeCard === false);
+      bodyEl.classList.toggle('hidden', isHidden);
+      if (toggleBtn) toggleBtn.textContent = isHidden ? '레이더 펼치기' : '레이더 접기';
+
+      if (badgeEl && typeof window.computeSwingEntrySignal === 'function') {
+        const sig = window.computeSwingEntrySignal();
+        badgeEl.className = sig.badgeCls;
+        badgeEl.textContent = sig.badgeText;
       }
 
       const f = window.__swingHorizonFilter || 'ALL';
@@ -9622,7 +9620,12 @@
     window.__buildInlineSplitHtml = function(p) {
       const budgets = window.__swingTrackBudgets || { SHORT: 40, MID: 100, LONG: 60, ETF: 100 };
       const defaultMan = window.__inlineSplitBudgets[p.symbol] || budgets[p.horizon] || 100;
-      const basePrice = Number(p.priceNum) || 50000;
+      let livePrice = Number(p.priceNum) || 0;
+      if (typeof allTrackedStocks === 'function' && p.symbol) {
+        const found = allTrackedStocks().find(x => x.symbol === p.symbol && Number(x.price) > 0);
+        if (found) livePrice = Number(found.price);
+      }
+      const basePrice = livePrice || 50000;
       const stepUnit = basePrice >= 500000 ? 1000 : basePrice >= 100000 ? 500 : basePrice >= 20000 ? 100 : 50;
       const roundTick = v => Math.max(stepUnit, Math.round(v / stepUnit) * stepUnit);
 
@@ -9715,7 +9718,7 @@
     function renderHoldingBuyThesis() {
       const box = document.getElementById('holdingThesisList');
       if (!box) return;
-      const holdings = (typeof state !== 'undefined' && state.holdings && state.holdings.length) ? state.holdings : INITIAL_HOLDINGS;
+      const holdings = (typeof state !== 'undefined' && Array.isArray(state.portfolio) && state.portfolio.length) ? state.portfolio : INITIAL_HOLDINGS;
       if (!holdings.length) {
         box.innerHTML = '<div class="text-xs text-slate-400">현재 보유 중인 종목이 없습니다.</div>';
         return;
@@ -9883,8 +9886,8 @@
       // 30-second live quote refresh
       window.__rtPriceTimer = setInterval(() => {
         if (document.hidden) return;
-        if (typeof refreshLivePrices === 'function') {
-          try { refreshLivePrices(true); updateLiveStamp('실시간 시세 갱신'); } catch (e) {}
+        if (typeof syncNaverRealtimePrices === 'function') {
+          try { syncNaverRealtimePrices(true); updateLiveStamp('실시간 시세 갱신'); } catch (e) {}
         }
       }, 30000);
 
