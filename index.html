@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MY STOCK · AI 브리핑 &amp; SMC 트레이딩 대시보드</title>
+  <title>MY STOCK · 스윙 기간별 · 매수근거 · SMC 통합 대시보드</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -114,7 +114,7 @@
           <input id="autoRefresh30m" type="checkbox" checked class="accent-sky-400" />
           <span>10분 시트</span>
         </label>
-        <a id="openSheetLink" href="https://docs.google.com/spreadsheets/d/1GMmqB_1IxiVd4zOsOkKM8MeRo8LrQfmlKMRI34bTsAg/edit" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 sm:inline-flex">
+        <a id="openSheetLink" href="https://docs.google.com/spreadsheets/d/1oV33ER03fU3njZ8y0_QUA9D3ix8XNbhtri3bnjYUyYU/edit" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 sm:inline-flex">
           <i data-lucide="external-link" class="h-3.5 w-3.5 text-slate-400"></i>
           <span>시트 열기</span>
         </a>
@@ -219,11 +219,11 @@
         </div>
       </div>
 
-      <!-- 🚦 오늘의 데이트레이딩 GO / NO-TRADE 신호등 & 12/2 긴급 대형속보 탑다운 레이더 -->
+      <!-- 📅 오늘의 스윙 기간별 추천 · 매수근거 레이더 & 12/2 긴급 대형속보 탑다운 레이더 -->
       <div id="dayTradeTrafficCard" class="panel-card rounded-2xl p-3.5 sm:p-4 border-amber-500/35 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-amber-950/20">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-sm font-extrabold text-white">🚦 오늘의 데이트레이딩 GO / NO-TRADE 신호등</h2>
+            <h2 class="text-sm font-extrabold text-white">📅 오늘의 스윙 기간별 추천 · 매수근거 레이더</h2>
             <span id="dtSignalBadge" class="rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200">신호등 실시간 계산 중...</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -278,7 +278,7 @@
           </div>
           <div id="specialRegimePlaybook" class="mt-2"></div>
 
-          <!-- 매매 스타일 전환 (스윙 · 데이트레이딩 · 종가베팅) -->
+          <!-- 스윙 기간별 스타일 전환 (단기 3~7일 · 중기 1~3주 · 장기 1~3개월) -->
           <div class="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-800/90 pt-2.5">
             <span class="mr-1 text-[11px] font-bold text-slate-400">매매 기준:</span>
             <button type="button" data-bstyle="BEST" class="brief-style-btn rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-800">🏆 최고점 자동</button>
@@ -360,15 +360,11 @@
           <div class="md:col-span-4">
             <label for="smcPlanStyleSelect" class="block text-[11px] font-bold text-slate-300">3. 매매 기준</label>
             <select id="smcPlanStyleSelect" class="mt-1 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-bold text-white focus:border-sky-400 focus:outline-none">
-              <option value="BEST">🏆 최고점 자동 (종목별 최적 매매기준)</option>
-              <option value="SWING" selected>📈 스윙 (3분할 · OB/지지 눌림)</option>
-              <option value="GAP">🌅 시초가 갭매매 (2분할 · 시초 지지)</option>
-              <option value="DAY">⚡ 데이트레이딩 (2분할 · VWAP/FVG)</option>
-              <option value="CLOSE">🌇 종가베팅 (2분할 · 마감 고가권)</option>
-              <option value="POSITION">🏛️ 포지션 · 중장기 적립 (3분할 · 깊은 지지)</option>
-              <option value="BREAKOUT">🚀 돌파매매 (2분할 · 전고점/저항 돌파)</option>
-              <option value="PULLBACK">💧 역추세 눌림 (3분할 · 과매도/하단 OB)</option>
-              <option value="DIVIDEND">💰 배당·밸류업 (3분할 · 방어 적립)</option>
+              <option value="BEST">🏆 최고점 자동 (종목별 최적 스윙 기간)</option>
+              <option value="SWING_SHORT">⚡ 단기 스윙 (3~7일 · 2분할 눌림·반등)</option>
+              <option value="SWING_MID" selected>🌊 중기 스윙 (1~3주 · 3분할 OB/지지)</option>
+              <option value="SWING_LONG">🏔️ 장기 스윙 (1~3개월 · 3분할 추세 적립)</option>
+              <option value="DIVIDEND">💰 배당·방어 스윙 (3분할 · 연말 배당·강달러)</option>
             </select>
           </div>
         </div>
@@ -404,6 +400,18 @@
           <div id="smcPlanSummary" class="rounded-xl border border-slate-800 bg-slate-950/90 p-3 text-xs text-slate-200"></div>
         </div>
       </div>
+      <!-- 보유종목 스윙 매수근거 & 훼손 체크리스트 -->
+      <div id="holdingThesisCard" class="panel-card rounded-2xl p-4 border-sky-500/30 bg-gradient-to-br from-slate-900/95 to-sky-950/15">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">📌 보유종목 스윙 기간 · 매수근거 &amp; 훼손 체크</h2>
+            <p class="text-xs text-slate-400 mt-0.5">매수할 때 세운 근거가 2개 이상 깨지면(체크) 감정 없이 스윙 매도를 검토하세요.</p>
+          </div>
+          <span class="rounded-full border border-sky-400/40 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">스윙 원칙 관리</span>
+        </div>
+        <div id="holdingThesisList" class="grid gap-3 md:grid-cols-2"></div>
+      </div>
+
       <div class="grid gap-4 lg:grid-cols-3">
         <div class="panel-card rounded-2xl p-4 lg:col-span-2 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -471,7 +479,7 @@
             </div>
           </div>
 
-          <!-- 데이트레이딩 SMC 계산 결과 -->
+          <!-- 스윙 기간별 SMC 계산 결과 -->
           <div class="grid grid-cols-2 gap-2.5 rounded-xl border border-slate-800 bg-slate-950/85 p-3.5 sm:grid-cols-4">
             <div>
               <div class="text-[11px] text-slate-400">권장 진입가 (50% CE)</div>
@@ -793,6 +801,53 @@
 
     <!-- TAB 1.5: 나이·자산별 이상적 자산배분 계산기 -->
     <section id="panel-allocation" class="hidden space-y-4">
+      <!-- 🏛️ 코어 자산배분 + 공격적 스윙 3트랙 예산 배분기 -->
+      <div id="coreSatelliteCard" class="panel-card rounded-2xl p-4 sm:p-5 border-emerald-500/35 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/20 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base font-extrabold text-white">🏛️ 코어 자산배분 + 공격적 스윙 3트랙 설계기</h2>
+              <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">코어-위성 전략</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">기본 자산배분(코어)으로 중심을 잡고, 공격적 비중만 단기(20%)·중기(50%)·장기(30%) 스윙으로 배분합니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="csCycleSelect" onchange="window.__renderCoreSatellite()" class="rounded-xl border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-amber-300">
+              <option value="0.55" selected>현재 Stage 4→1 (스윙 현금 45% 방어)</option>
+              <option value="0.80">Stage 2 상승장 (스윙 현금 20% 공격)</option>
+              <option value="0.40">Stage 3~4 경계 (스윙 현금 60% 보수)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-2">
+            <label for="csTotalManInput" class="block text-xs font-bold text-slate-300">1. 전체 투자자산 (만원)</label>
+            <input id="csTotalManInput" type="number" min="100" step="100" value="1000" oninput="window.__renderCoreSatellite()" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-extrabold text-white tabular-nums focus:border-emerald-400 focus:outline-none" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="document.getElementById('csTotalManInput').value=500;window.__renderCoreSatellite()" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold text-slate-300 hover:bg-slate-800">500만</button>
+              <button type="button" onclick="document.getElementById('csTotalManInput').value=1000;window.__renderCoreSatellite()" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold text-slate-300 hover:bg-slate-800">1,000만</button>
+              <button type="button" onclick="document.getElementById('csTotalManInput').value=3000;window.__renderCoreSatellite()" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold text-slate-300 hover:bg-slate-800">3,000만</button>
+              <button type="button" onclick="document.getElementById('csTotalManInput').value=5000;window.__renderCoreSatellite()" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold text-slate-300 hover:bg-slate-800">5,000만</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="csSwingPctInput" class="text-xs font-bold text-slate-300">2. 공격적 스윙 비중</label>
+              <span id="csRatioLabel" class="text-xs font-extrabold text-emerald-300">코어 65% : 스윙 35%</span>
+            </div>
+            <input id="csSwingPctInput" type="range" min="15" max="50" step="5" value="35" oninput="window.__renderCoreSatellite()" class="w-full accent-emerald-400" />
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>보수 (15%)</span>
+              <span>권장 (30~40%)</span>
+              <span>공격 (50%)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="csOutputGrid" class="grid gap-3 md:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
       <div class="panel-card rounded-2xl p-4 sm:p-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -1274,7 +1329,7 @@
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-sky-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-opacity duration-200 md:bottom-6"></div>
 
   <script>
-    const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1GMmqB_1IxiVd4zOsOkKM8MeRo8LrQfmlKMRI34bTsAg/edit";
+    const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/1oV33ER03fU3njZ8y0_QUA9D3ix8XNbhtri3bnjYUyYU/edit";
     const STORAGE_KEYS = {
       portfolio: "mystock_v3_holdings",
       watchlist: "mystock_v3_watchlist",
@@ -1315,7 +1370,16 @@
     const KOSDAQ_CODES = new Set(["196170", "247540", "086520", "028300", "277810", "293490", "091990"]);
 
     const INITIAL_HOLDINGS = [
-      { id: "h1", assetType: "국내주식", sector: "조선 · 해양 (방산/수주)", name: "HD현대중공업", symbol: "KRX:329180", qty: 4, avgPrice: 264000, price: 264500, rebalanceQty: 0, currency: "KRW" }
+      {
+        id: "h1", assetType: "국내주식", sector: "조선 · 해양 (방산/수주)", name: "HD현대중공업", symbol: "KRX:329180",
+        qty: 4, avgPrice: 264000, price: 266000, rebalanceQty: 0, currency: "KRW",
+        swingHorizon: "중기 스윙 (1~3주)", targetPrice: 288000, stopPrice: 254000,
+        buyReasons: [
+          "원/달러 1,342원 강달러 지속으로 조선 수출 채산성 및 실적 우위 유지",
+          "코스피 -2.36% 약세 속에서도 266,000원(+0.76%) 수익권 방어력 확인",
+          "종가 기준 스윙 손절선 254,000원 및 Bullish OB 상단 지지 유효"
+        ]
+      }
     ];
 
     const SYMBOL_KR_NAME = {
@@ -2112,14 +2176,10 @@
     }
 
     const ALL_TRADING_STYLES = [
-      { key: "SWING", label: "📈 스윙", short: "스윙" },
-      { key: "GAP", label: "🌅 시초가 갭매매", short: "갭매매" },
-      { key: "DAY", label: "⚡ 데이트레이딩", short: "데이" },
-      { key: "CLOSE", label: "🌇 종가베팅", short: "종가" },
-      { key: "POSITION", label: "🏛️ 포지션·적립", short: "포지션" },
-      { key: "BREAKOUT", label: "🚀 돌파매매", short: "돌파" },
-      { key: "PULLBACK", label: "💧 역추세 눌림", short: "눌림" },
-      { key: "DIVIDEND", label: "💰 배당·밸류업", short: "배당" }
+      { key: "SWING_SHORT", label: "⚡ 단기 스윙 (3~7일)", short: "단기스윙" },
+      { key: "SWING_MID", label: "🌊 중기 스윙 (1~3주)", short: "중기스윙" },
+      { key: "SWING_LONG", label: "🏔️ 장기 스윙 (1~3개월)", short: "장기스윙" },
+      { key: "DIVIDEND", label: "💰 배당·방어 스윙", short: "배당방어" }
     ];
 
     function getAllTradingStyles() {
@@ -4034,7 +4094,7 @@
       }
     }
 
-    // 🚦 오늘의 데이트레이딩 GO / NO-TRADE 신호등 (5대 팩터 100점 자동 산출 + 시간대 필터)
+    // 📅 오늘의 스윙 기간별 추천 · 매수근거 레이더 (5대 팩터 100점 자동 산출 + 시간대 필터)
     // =========================================================================
     const DT_SESSION_PROFILES = {
       PRE: {
@@ -8170,7 +8230,7 @@
 
     function extractSheetId(url) {
       const m = String(url || "").match(/\/d\/([a-zA-Z0-9-_]+)/);
-      return m ? m[1] : "1GMmqB_1IxiVd4zOsOkKM8MeRo8LrQfmlKMRI34bTsAg";
+      return m ? m[1] : "1oV33ER03fU3njZ8y0_QUA9D3ix8XNbhtri3bnjYUyYU";
     }
 
     async function syncGoogleSheet(rawUrl, silent = false) {
@@ -8179,11 +8239,11 @@
       if (!silent) showToast("구글 시트 전체 데이터 동기화 중...");
       try {
         const [rH, rW, rT, rB, rD] = await Promise.all([
-          fetch(base("② 보유종목")),
-          fetch(base("③ 관심종목")),
-          fetch(base("⑥ 기술적 진입 판정")),
-          fetch(base("⑦ AI 관점 브리핑")),
-          fetch(base("⑩ 데이트레이딩 추천")).catch(() => ({ ok: false }))
+          fetch(base("① 스윙 대시보드 & 보유종목")),
+          fetch(base("⑤ 스윙 관심종목 & 매매 일지")),
+          fetch(base("④ 스윙 기술적 진입 판정")),
+          fetch(base("③ 핵심 14종목 스윙 브리핑")),
+          fetch(base("② 스윙 추천 TOP 8 & 회피 4")).catch(() => ({ ok: false }))
         ]);
         if (!rH.ok) throw new Error("시트 접근 실패");
         const hRows = parseCsvRows(await rH.text());
@@ -8384,6 +8444,7 @@
             if (newAvoids.length) state.dtAvoids = newAvoids;
             if (latestUpd) state.dtUpdatedAt = latestUpd;
             if (newPicks.length || newThemes.length || newAvoids.length) state.dtLiveSynced = true;
+            if (typeof window.__applySheetSwingPicks === 'function') window.__applySheetSwingPicks(newPicks, newThemes, newAvoids, latestUpd);
           }
         }
         state.sheetUrl = rawUrl || DEFAULT_SHEET_URL;
@@ -9119,6 +9180,746 @@
       renderAllUI();
       if (typeof lucide !== "undefined") lucide.createIcons();
       syncGoogleSheet(state.sheetUrl, true);
+    });
+  </script>
+
+  <script>
+    // ==================== SWING HORIZON & BUY-THESIS ENHANCEMENT ====================
+    const SWING_HORIZON_PICKS = [
+      {
+        horizon: 'SHORT', horizonLabel: '⚡ 단기 스윙 (3~7일)', score: 78,
+        name: 'SK하이닉스', symbol: 'KRX:000660', price: '1,168,000원', priceNum: 1168000,
+        entry: '1,160,000~1,200,000원', target: '1,300,000원', stop: '1,100,000원',
+        reasons: ['단기 과매도 되돌림 구간 진입 및 하단 유동성(SSL) 청소 완료', 'HBM 실적 모멘텀 유효 — 12/17 마이크론 실적 전 50%만 분할 접근'],
+        risk: '12/17 마이크론 실적 전후 변동성 확대 주의 (풀매수 금지)'
+      },
+      {
+        horizon: 'SHORT', horizonLabel: '⚡ 단기 스윙 (3~7일)', score: 77,
+        name: '레인보우로보틱스', symbol: 'KRX:277810', price: '547,000원', priceNum: 547000,
+        entry: '535,000~550,000원', target: '605,000원', stop: '510,000원',
+        reasons: ['코스닥(+0.86%) 반등 속 로봇 섹터 최강 상대 강도 유지', '540,000원 FVG+Bullish OB 겹침 구간 눌림 지지 확인'],
+        risk: '단기 급등 시 추격 금지 · 54만원 눌림목에서만 분할'
+      },
+      {
+        horizon: 'MID', horizonLabel: '🌊 중기 스윙 (1~3주)', score: 82,
+        name: '삼성전자', symbol: 'KRX:005930', price: '176,700원', priceNum: 176700,
+        entry: '175,000~180,000원', target: '194,000원', stop: '167,000원',
+        reasons: ['12월 반도체 수출 호조 + 175,000원 Deep Discount OB 지지 시도', '12/17 마이크론 실적 전후 2~3회 분할 스윙 1순위'],
+        risk: '美 근원 PPI(+0.4%) 금리 경계감으로 분할 진입 필수'
+      },
+      {
+        horizon: 'MID', horizonLabel: '🌊 중기 스윙 (1~3주)', score: 76,
+        name: 'HD현대중공업 (보유중)', symbol: 'KRX:329180', price: '266,000원', priceNum: 266000,
+        entry: '보유유지 (평단 264,000원)', target: '288,000원', stop: '254,000원',
+        reasons: ['원/달러 1,342원 강달러 수출 채산성 직수혜', '코스피 약세 속 266,000원(+0.76%) 수익권 방어력 우수'],
+        risk: '종가 기준 254,000원 이탈 시 스윙 손절 원칙 준수'
+      },
+      {
+        horizon: 'MID', horizonLabel: '🌊 중기 스윙 (1~3주)', score: 76,
+        name: '현대차', symbol: 'KRX:005380', price: '270,500원', priceNum: 270500,
+        entry: '266,000~272,000원', target: '294,000원', stop: '254,000원',
+        reasons: ['27만원 OB 상단 지지 + 12/30 연말 배당 수급 모멘텀', '1,342원 강달러 + 저PER 방어주 이중 수혜'],
+        risk: '코스피 5,000선 이탈 시 266,000원 하단 재테스트 가능'
+      },
+      {
+        horizon: 'MID', horizonLabel: '🌊 중기 스윙 (1~3주)', score: 74,
+        name: 'HD현대일렉트릭', symbol: 'KRX:267260', price: '510,000원', priceNum: 510000,
+        entry: '500,000~515,000원', target: '565,000원', stop: '478,000원',
+        reasons: ['글로벌 AI 전력 인프라·변압기 수주 사이클 견조', '50만원 라운드피겨 OB 지지 확인 시 반등 탄력 우수'],
+        risk: '50만원선 안착 확인 후 1차 진입 권장'
+      },
+      {
+        horizon: 'LONG', horizonLabel: '🏔️ 장기 스윙 (1~3개월)', score: 80,
+        name: '기아', symbol: 'KRX:000270', price: '97,100원', priceNum: 97100,
+        entry: '95,500~97,500원', target: '105,000원', stop: '91,500원',
+        reasons: ['Stage 2 정배열 방어주 + 원/달러 1,342원 수출 채산성 극대화', '저PER 연말 배당 수급으로 지수 변동성에도 흔들림 최소화'],
+        risk: '91,500원 종가 이탈 전까지 중장기 추세 홀딩'
+      },
+      {
+        horizon: 'LONG', horizonLabel: '🏔️ 장기 스윙 (1~3개월)', score: 78,
+        name: '한화에어로스페이스', symbol: 'KRX:012450', price: '700,000원', priceNum: 700000,
+        entry: '690,000~705,000원', target: '765,000원', stop: '660,000원',
+        reasons: ['70만원 지지 사수 + 방산 수출 수주 잔고 기반 독립 상승 추세', '금리·반도체 변동성과 무관한 Stage 2 장기 스윙 핵심'],
+        risk: '시초 흔들림 시 690,000원대 분할 접근'
+      },
+      // ==================== 대형 섹터 · 금현물 · 매크로 자산 ETF ====================
+      {
+        horizon: 'ETF', horizonLabel: '🥇 금현물·매크로 ETF', score: 81,
+        name: 'ACE KRX금현물', symbol: 'KRX:411060', price: 'KRX 금현물 연동', priceNum: 19200,
+        entry: '20일선 눌림 2~3회 분할', target: '+8~15% 추세 추종', stop: '60일선 종가 이탈',
+        reasons: ['美 근원 PPI(+0.4%) 인플레 경계 + 원/달러 1,342원 강달러 이중 수혜(환노출)', '증시 조정 시 주식과 반대로 움직이는 안전자산 스윙 및 코어 헤지 최적'],
+        risk: '실질금리 급등 및 달러 급락 시 단기 눌림 발생 — 분할 매수 권장'
+      },
+      {
+        horizon: 'ETF', horizonLabel: '📊 조선 섹터 ETF', score: 79,
+        name: 'SOL 조선TOP3플러스', symbol: 'KRX:466920', price: '17,050원', priceNum: 17050,
+        entry: '16,200~17,000원', target: '18,800원', stop: '15,400원',
+        reasons: ['개별 조선주 고르기 부담될 때 빅3(HD현대중공업·한화오션·삼성중공업) 일괄 투자', '1,342원 강달러 + 글로벌 친환경 선박 수주 슈퍼사이클 수혜'],
+        risk: '환율 1,300원 하향 이탈 시 단기 차익 매물 출회 가능'
+      },
+      {
+        horizon: 'ETF', horizonLabel: '📊 반도체 섹터 ETF', score: 77,
+        name: 'KODEX 반도체', symbol: 'KRX:091160', price: '87,585원', priceNum: 87585,
+        entry: '82,000~86,000원', target: '95,000원', stop: '78,000원',
+        reasons: ['삼성전자·SK하이닉스 동반 반등 시 개별 종목 리스크를 줄이며 섹터 전체 추종', '12/17 마이크론 실적 호조 시 업종 전반 수급 유입 기대'],
+        risk: '마이크론 가이던스 부진 시 변동성 확대 — 2~3회 분할 필수'
+      },
+      {
+        horizon: 'ETF', horizonLabel: '🇺🇸 미국 빅테크 ETF', score: 78,
+        name: 'TIGER 미국나스닥100', symbol: 'KRX:133690', price: '나스닥100 연동', priceNum: 128000,
+        entry: '눌림목 분할 적립·스윙', target: '+10~20% 중장기', stop: '60일선 이탈 시 비중조절',
+        reasons: ['국내 증시 부진 시 미국 AI·빅테크 주도장 + 강달러 환차익 동시 수혜', '코어 자산배분과 장기 스윙(1~3개월) 모두에 활용 가능한 대표 대형 ETF'],
+        risk: '원/달러 환율 급락 시 원화 기준 수익률 일부 상쇄'
+      },
+      {
+        horizon: 'ETF', horizonLabel: '🇺🇸 미국 지수 ETF', score: 76,
+        name: 'TIGER 미국S&P500', symbol: 'KRX:360750', price: 'S&P500 연동', priceNum: 21500,
+        entry: '20일선 부근 분할', target: '+8~15% 장기 스윙', stop: '추세 이탈 전 보유',
+        reasons: ['미국 대형주 500개 분산 투자로 개별 실적 쇼크 없이 안정적 우상향 추종', '장기 스윙 또는 코어 자산배분 비중 확대 시 최우선 선택지'],
+        risk: '연준 금리 동결 장기화 시 단기 박스권 횡보 가능'
+      },
+      {
+        horizon: 'ETF', horizonLabel: '📊 국내 지수 ETF', score: 72,
+        name: 'KODEX 200', symbol: 'KRX:069500', price: '78,885원', priceNum: 78885,
+        entry: '77,500~79,000원', target: '82,500원', stop: '75,800원',
+        reasons: ['코스피 5,000pt 심리적 지지선 테스트 구간에서 지수 반등 베팅용', '개별주 악재 없이 시장 전체 반등(Stage 1→2 전환)에 탑승'],
+        risk: '외국인 선물 순매수 전환 확인 전까지 소량 분할만'
+      },
+      {
+        horizon: 'AVOID', horizonLabel: '⛔ 스윙 회피', score: 15,
+        name: '삼성전기 · 유증/CB 공시주 · 상한가 과열주', symbol: 'AVOID', price: '진입 금지', priceNum: 0,
+        entry: '진입 금지', target: '-', stop: '추세 전환 전 패스',
+        reasons: ['삼성전기 90만원선 붕괴(896,000원) 역배열 하락 지속', '엔키화이트햇·상한가 테마 과열 및 유증·CB 오버행 공시주 리스크'],
+        risk: '단기 급락·희석 갭하락 위험으로 스윙 보유 전면 배제'
+      }
+    ];
+
+    window.__swingHorizonFilter = 'ALL';
+    window.__swingSortMode = 'GROUP'; // 'GROUP' (기간별) | 'SCORE' (점수순)
+    const SWING_GUARD_KEYS = {
+      COOLDOWN_UNTIL: 'mystock_swing_cooldown_until',
+      CHECKLIST: 'mystock_swing_entry_checks',
+      ROUTINE: 'mystock_swing_daily_routine',
+      CS_CFG: 'mystock_core_satellite_cfg'
+    };
+
+    function getSwingGuardState() {
+      const today = new Date().toISOString().slice(0, 10);
+      const cooldownUntil = Number(localStorage.getItem(SWING_GUARD_KEYS.COOLDOWN_UNTIL) || 0);
+      const checks = JSON.parse(localStorage.getItem(SWING_GUARD_KEYS.CHECKLIST) || '[false,false,false,false]');
+      const routineRaw = JSON.parse(localStorage.getItem(SWING_GUARD_KEYS.ROUTINE) || '{}');
+      const routine = routineRaw.date === today ? routineRaw.items : [false, false];
+      return { cooldownUntil, checks, routine, today };
+    }
+
+    window.__startProfitCooldown = function() {
+      const until = Date.now() + 24 * 60 * 60 * 1000;
+      localStorage.setItem(SWING_GUARD_KEYS.COOLDOWN_UNTIL, String(until));
+      renderSwingHorizonRadar();
+      if (typeof showToast === 'function') showToast('익절 24시간 쿨다운 시작! 오늘은 현금으로 쉬세요.');
+    };
+
+    window.__clearProfitCooldown = function() {
+      localStorage.removeItem(SWING_GUARD_KEYS.COOLDOWN_UNTIL);
+      renderSwingHorizonRadar();
+    };
+
+    window.__toggleEntryCheck = function(idx) {
+      const { checks } = getSwingGuardState();
+      checks[idx] = !checks[idx];
+      localStorage.setItem(SWING_GUARD_KEYS.CHECKLIST, JSON.stringify(checks));
+      renderSwingHorizonRadar();
+    };
+
+    window.__toggleRoutineCheck = function(idx) {
+      const { routine, today } = getSwingGuardState();
+      routine[idx] = !routine[idx];
+      localStorage.setItem(SWING_GUARD_KEYS.ROUTINE, JSON.stringify({ date: today, items: routine }));
+      renderSwingHorizonRadar();
+    };
+
+    window.__renderCoreSatellite = function() {
+      const totalEl = document.getElementById('csTotalManInput');
+      const pctEl = document.getElementById('csSwingPctInput');
+      const cycEl = document.getElementById('csCycleSelect');
+      const outEl = document.getElementById('csOutputGrid');
+      const lblEl = document.getElementById('csRatioLabel');
+      if (!totalEl || !pctEl || !outEl) return;
+
+      const totalMan = Math.max(100, Number(totalEl.value) || 1000);
+      const swingPct = Math.min(50, Math.max(15, Number(pctEl.value) || 35));
+      const corePct = 100 - swingPct;
+      const deployRatio = Number(cycEl ? cycEl.value : 0.55) || 0.55;
+
+      localStorage.setItem(SWING_GUARD_KEYS.CS_CFG, JSON.stringify({ totalMan, swingPct, deployRatio }));
+      if (lblEl) lblEl.textContent = `코어 ${corePct}% : 공격 스윙 ${swingPct}%`;
+
+      const coreMan = Math.round(totalMan * corePct / 100);
+      const swingTotalMan = Math.round(totalMan * swingPct / 100);
+      const deployMan = Math.round(swingTotalMan * deployRatio);
+      const cashBufMan = swingTotalMan - deployMan;
+
+      const shortMan = Math.round(deployMan * 0.20);
+      const midMan = Math.round(deployMan * 0.50);
+      const longMan = Math.max(0, deployMan - shortMan - midMan);
+
+      window.__swingTrackBudgets = { SHORT: shortMan, MID: midMan, LONG: longMan, ETF: midMan };
+
+      outEl.innerHTML = `
+        <div class="rounded-xl border border-slate-700/80 bg-slate-950/85 p-3.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-400">🏛️ 코어 자산배분 (${corePct}%)</div>
+          <div class="text-lg font-extrabold text-white tabular-nums">${coreMan.toLocaleString('ko-KR')}만원</div>
+          <div class="text-[11px] text-slate-400 leading-relaxed">S&amp;P500·나스닥·금현물·채권 자동 적립 (트레이딩 금지 영역)</div>
+        </div>
+        <div class="rounded-xl border border-purple-500/35 bg-purple-950/15 p-3.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-purple-300">⚡ 단기 스윙 20% (3~7일)</div>
+          <div class="text-lg font-extrabold text-white tabular-nums">${shortMan.toLocaleString('ko-KR')}만원</div>
+          <div class="text-[11px] text-slate-400">목표 +6~10% · 손절 -4~5% · 눌림/반등</div>
+        </div>
+        <div class="rounded-xl border border-sky-500/35 bg-sky-950/15 p-3.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-sky-300">🌊 중기 스윙 50% (1~3주 · 주력)</div>
+          <div class="text-lg font-extrabold text-white tabular-nums">${midMan.toLocaleString('ko-KR')}만원</div>
+          <div class="text-[11px] text-slate-400">목표 +8~15% · 손절 -5~6% · OB/실적/ETF</div>
+        </div>
+        <div class="rounded-xl border border-emerald-500/35 bg-emerald-950/15 p-3.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-300">🏔️ 장기 스윙 30% (1~3개월)</div>
+          <div class="text-lg font-extrabold text-white tabular-nums">${longMan.toLocaleString('ko-KR')}만원</div>
+          <div class="text-[11px] text-amber-300 font-semibold">스윙 방어현금 별도: ${cashBufMan.toLocaleString('ko-KR')}만원</div>
+        </div>
+      `;
+    };
+
+    function renderSwingHorizonRadar() {
+      const bodyEl = document.getElementById('dayTradeTrafficBody');
+      const badgeEl = document.getElementById('dtSignalBadge');
+      if (!bodyEl) return;
+
+      if (badgeEl) {
+        badgeEl.className = 'rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200';
+        badgeEl.textContent = '스윙 기간별 · 대형·금현물 ETF 포함';
+      }
+
+      const f = window.__swingHorizonFilter || 'ALL';
+      const sortMode = window.__swingSortMode || 'GROUP';
+      const picks = window.__liveSwingHorizonPicks || SWING_HORIZON_PICKS;
+      const budgets = window.__swingTrackBudgets || { SHORT: 40, MID: 100, LONG: 60, ETF: 100 };
+
+      const filterBtns = [
+        { k: 'ALL', label: '전체 보기' },
+        { k: 'SHORT', label: '⚡ 단기 20%' },
+        { k: 'MID', label: '🌊 중기 50%' },
+        { k: 'LONG', label: '🏔️ 장기 30%' },
+        { k: 'ETF', label: '🥇 섹터·금·매크로 ETF' },
+        { k: 'AVOID', label: '⛔ 회피' }
+      ].map(b => `
+        <button type="button" onclick="window.__swingHorizonFilter='${b.k}'; renderSwingHorizonRadar();"
+          class="rounded-xl border px-2.5 py-1 text-[11px] font-bold transition ${f === b.k ? 'border-sky-400 bg-sky-500/25 text-sky-200' : 'border-slate-700 bg-slate-900 text-slate-400 hover:text-white'}">
+          ${b.label}
+        </button>
+      `).join('');
+
+      const sortBtns = `
+        <div class="flex items-center gap-1 rounded-xl border border-slate-700/80 bg-slate-950/90 p-0.5">
+          <button type="button" onclick="window.__swingSortMode='GROUP'; renderSwingHorizonRadar();"
+            class="rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${sortMode === 'GROUP' ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white'}">
+            📂 기간별 묶음
+          </button>
+          <button type="button" onclick="window.__swingSortMode='SCORE'; renderSwingHorizonRadar();"
+            class="rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${sortMode === 'SCORE' ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'}">
+            🏆 점수순 나열
+          </button>
+        </div>
+      `;
+
+      const badgeMap = {
+        SHORT: 'bg-purple-500/20 text-purple-200 border-purple-400/40',
+        MID: 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+        LONG: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40',
+        ETF: 'bg-amber-500/20 text-amber-200 border-amber-400/40',
+        AVOID: 'bg-rose-500/20 text-rose-200 border-rose-400/40'
+      };
+
+      const renderCard = (p, rankNum) => {
+        const isAvoid = p.horizon === 'AVOID';
+        const bCls = badgeMap[p.horizon] || badgeMap.MID;
+        return `
+          <div class="rounded-xl border ${isAvoid ? 'border-rose-500/35 bg-rose-950/15' : 'border-slate-800 bg-slate-950/85'} p-3.5 flex flex-col justify-between gap-2.5">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${rankNum ? `<span class="rounded-md bg-amber-400/20 border border-amber-400/40 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">#${rankNum}</span>` : ''}
+                    <span class="rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${bCls}">${p.horizonLabel}</span>
+                    ${(() => {
+                      if (isAvoid || p.score < 50) return '<span class="rounded-md border border-rose-500/45 bg-rose-500/20 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">⛔ 진입 금지</span>';
+                      if (p.score >= 80) return `<span class="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-200">${p.score}점 · 🔥 최우선 추천</span>`;
+                      if (p.score >= 75) return `<span class="rounded-md border border-sky-400/50 bg-sky-500/20 px-2 py-0.5 text-[10px] font-extrabold text-sky-200">${p.score}점 · 🟢 진입 유망</span>`;
+                      if (p.score >= 65) return `<span class="rounded-md border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-200">${p.score}점 · 🟡 눌림 관찰</span>`;
+                      return `<span class="rounded-md border border-orange-400/50 bg-orange-500/20 px-2 py-0.5 text-[10px] font-extrabold text-orange-200">${p.score}점 · 🟠 신중 대기</span>`;
+                    })()}
+                  </div>
+                  <div class="text-sm font-extrabold text-white mt-1">${p.name}</div>
+                </div>
+                <div class="text-right text-xs font-bold text-slate-200 tabular-nums">${p.price}</div>
+              </div>
+              <div class="rounded-lg bg-slate-900/90 border border-slate-800/80 p-2.5 space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                <div class="font-bold text-sky-300">📌 매수근거</div>
+                ${(p.reasons || []).map(r => `<div>• ${r}</div>`).join('')}
+                ${p.risk ? `<div class="text-rose-300/90 pt-0.5">⚠️ ${p.risk}</div>` : ''}
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                <div class="rounded-lg bg-slate-900 p-1.5 border border-slate-800"><span class="text-slate-400 block">진입</span><strong class="text-white">${p.entry}</strong></div>
+                <div class="rounded-lg bg-slate-900 p-1.5 border border-slate-800"><span class="text-emerald-400 block">목표</span><strong class="text-emerald-300">${p.target}</strong></div>
+                <div class="rounded-lg bg-slate-900 p-1.5 border border-slate-800"><span class="text-rose-400 block">손절</span><strong class="text-rose-300">${p.stop}</strong></div>
+              </div>
+            </div>
+            ${!isAvoid ? `
+              <div class="space-y-2 pt-1">
+                <button type="button" onclick="window.__toggleInlineSplit('${p.symbol}', '${p.horizon}')" class="w-full rounded-lg border ${window.__openInlineSplitSymbol === p.symbol ? 'border-amber-400/60 bg-amber-500/20 text-amber-200' : 'border-sky-500/40 bg-sky-500/15 text-sky-200 hover:bg-sky-500/25'} py-1.5 text-[11px] font-bold transition">
+                  ${window.__openInlineSplitSymbol === p.symbol ? '▲ 분할타점 접기' : '🎯 분할타점 바로 보기'}
+                </button>
+                ${window.__openInlineSplitSymbol === p.symbol ? window.__buildInlineSplitHtml(p) : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
+      let mainContentHtml = '';
+      if (sortMode === 'SCORE') {
+        const sorted = picks
+          .filter(p => f === 'ALL' || p.horizon === f)
+          .slice()
+          .sort((a, b) => (b.score || 0) - (a.score || 0));
+        mainContentHtml = `
+          <div class="rounded-xl border border-amber-500/30 bg-slate-900/50 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-200">🏆 점수 높은 순 전체 랭킹 (개별 스윙주 + 대형·금현물 ETF 통합)</div>
+              <div class="text-[11px] text-slate-400">75점 이상 고확신 종목 우선 확인</div>
+            </div>
+            <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              ${sorted.map((p, idx) => renderCard(p, p.horizon === 'AVOID' ? null : idx + 1)).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const sections = [
+          { key: 'SHORT', title: `⚡ 단기 스윙 추천 (3~7일 · 비중 20% / 약 ${budgets.SHORT}만원)`, desc: '과매도 반등 · 목표 +6~10% / 손절 -4~5%', borderCls: 'border-purple-500/30', titleCls: 'text-purple-200' },
+          { key: 'MID', title: `🌊 중기 스윙 추천 (1~3주 주력 · 비중 50% / 약 ${budgets.MID}만원)`, desc: 'OB 지지·실적 우량주 · 목표 +8~15% / 손절 -5~6%', borderCls: 'border-sky-500/30', titleCls: 'text-sky-200' },
+          { key: 'LONG', title: `🏔️ 장기 스윙 추천 (1~3개월 · 비중 30% / 약 ${budgets.LONG}만원)`, desc: 'Stage 2 정배열·강달러·배당 · 목표 +15~30% / 손절 -7~8%', borderCls: 'border-emerald-500/30', titleCls: 'text-emerald-200' },
+          { key: 'ETF', title: '🥇 대형 섹터 · 금현물 · 매크로 자산 ETF', desc: '섹터 전체 강세 또는 금·미국지수 상승 시 분산 스윙', borderCls: 'border-amber-500/35', titleCls: 'text-amber-200' },
+          { key: 'AVOID', title: '⛔ 스윙 진입 금지 (역배열 이탈 · 유증/CB · 과열)', desc: '스윙 보유 시 리스크가 큰 종목 제외', borderCls: 'border-rose-500/30', titleCls: 'text-rose-200' }
+        ].filter(s => f === 'ALL' || f === s.key);
+
+        mainContentHtml = sections.map(sec => {
+          const list = picks.filter(p => p.horizon === sec.key).sort((a, b) => (b.score || 0) - (a.score || 0));
+          if (!list.length) return '';
+          return `
+            <div class="rounded-xl border ${sec.borderCls} bg-slate-900/50 p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm font-extrabold ${sec.titleCls}">${sec.title}</div>
+                <div class="text-[11px] text-slate-400">${sec.desc}</div>
+              </div>
+              <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                ${list.map(p => renderCard(p, null)).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Guard Strip (쿨다운 · 체크리스트 · 루틴) placed BELOW the stock cards as requested
+      const { cooldownUntil, checks, routine } = getSwingGuardState();
+      const remMs = cooldownUntil - Date.now();
+      const inCooldown = remMs > 0;
+      const remHrs = Math.floor(remMs / 3600000);
+      const remMins = Math.floor((remMs % 3600000) / 60000);
+      const passCount = checks.filter(Boolean).length;
+      const canEnter = passCount >= 3 && !inCooldown;
+      const checkLabels = ['Stage 1~2 추세', 'Discount OB/FVG', '손익비 2.5:1+', '유증·CB·과열 없음'];
+
+      const guardStripBelow = `
+        <div class="pt-2 border-t border-slate-800/80 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-300">🛡️ 매수 전 안전장치 · 쿨다운 · 하루 15분 스윙 루틴</span>
+            <button type="button" onclick="if(typeof switchTab==='function')switchTab('allocation');" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/25">🏛️ 코어·스윙 비중 계산기 →</button>
+          </div>
+          <div class="grid gap-2.5 lg:grid-cols-3">
+            <div class="rounded-xl border ${inCooldown ? 'border-amber-400/60 bg-amber-950/25' : 'border-slate-800 bg-slate-950/80'} p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white">🛡️ 익절 후 24시간 쿨다운</span>
+                <span class="rounded-md px-2 py-0.5 text-[10px] font-extrabold ${inCooldown ? 'bg-amber-500/25 text-amber-200' : 'bg-emerald-500/15 text-emerald-300'}">${inCooldown ? remHrs + '시간 ' + remMins + '분 대기' : '신규 진입 가능'}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-snug">수익 실현 직후 뇌동 재진입 방지 — 익절 당일은 현금 보유</p>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="window.__startProfitCooldown()" class="flex-1 rounded-lg border border-amber-500/40 bg-amber-500/15 py-1 text-[11px] font-bold text-amber-200 hover:bg-amber-500/25">💰 방금 익절 (24h 휴식)</button>
+                ${inCooldown ? `<button type="button" onclick="window.__clearProfitCooldown()" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-300">해제</button>` : ''}
+              </div>
+            </div>
+
+            <div class="rounded-xl border ${canEnter ? 'border-emerald-500/45 bg-emerald-950/15' : 'border-slate-800 bg-slate-950/80'} p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white">✅ 확실할 때만 진입 (3/4+)</span>
+                <span class="rounded-md px-2 py-0.5 text-[10px] font-extrabold ${passCount >= 3 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300'}">${passCount}/4 ${passCount >= 3 ? '통과' : '현금대기'}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                ${checkLabels.map((lbl, i) => `
+                  <label class="flex items-center gap-1.5 cursor-pointer ${checks[i] ? 'text-emerald-300 font-bold' : 'text-slate-300'}">
+                    <input type="checkbox" ${checks[i] ? 'checked' : ''} onchange="window.__toggleEntryCheck(${i})" class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
+                    <span>${lbl}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-white">⏰ 하루 15분 스윙 루틴</span>
+                <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-300">${routine.filter(Boolean).length}/2 완료</span>
+              </div>
+              <div class="space-y-1.5 text-[11px]">
+                <label class="flex items-start gap-1.5 cursor-pointer ${routine[0] ? 'text-sky-300 line-through' : 'text-slate-300'}">
+                  <input type="checkbox" ${routine[0] ? 'checked' : ''} onchange="window.__toggleRoutineCheck(0)" class="mt-0.5 rounded border-slate-600 bg-slate-900 text-sky-500" />
+                  <span><strong>08:30 장전 5분</strong>: 美시황·공시 체크 후 지정가 예약</span>
+                </label>
+                <label class="flex items-start gap-1.5 cursor-pointer ${routine[1] ? 'text-sky-300 line-through' : 'text-slate-300'}">
+                  <input type="checkbox" ${routine[1] ? 'checked' : ''} onchange="window.__toggleRoutineCheck(1)" class="mt-0.5 rounded border-slate-600 bg-slate-900 text-sky-500" />
+                  <span><strong>15:20 종가·기릿 10분</strong>: 손절선·매수근거 3줄 점검</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const scoreLegendBar = `
+        <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-800/80 bg-slate-950/70 px-3 py-1.5 text-[10px] text-slate-300">
+          <span class="font-bold text-slate-400 mr-1">점수 단계:</span>
+          <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-bold text-emerald-200">🔥 80점+ 최우선 (적극 분할)</span>
+          <span class="rounded bg-sky-500/15 px-1.5 py-0.5 font-bold text-sky-200">🟢 75~79점 진입 유망</span>
+          <span class="rounded bg-amber-500/15 px-1.5 py-0.5 font-bold text-amber-200">🟡 65~74점 눌림 관찰</span>
+          <span class="rounded bg-orange-500/15 px-1.5 py-0.5 font-bold text-orange-200">🟠 50~64점 신중 대기</span>
+          <span class="rounded bg-rose-500/15 px-1.5 py-0.5 font-bold text-rose-200">⛔ 50점 미만 진입 금지</span>
+        </div>
+      `;
+
+      bodyEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">${filterBtns}</div>
+            ${sortBtns}
+          </div>
+          ${scoreLegendBar}
+          <div class="space-y-3">${mainContentHtml}</div>
+          ${guardStripBelow}
+        </div>
+      `;
+    }
+
+    window.__openInlineSplitSymbol = null;
+    window.__inlineSplitBudgets = {};
+
+    window.__buildInlineSplitHtml = function(p) {
+      const budgets = window.__swingTrackBudgets || { SHORT: 40, MID: 100, LONG: 60, ETF: 100 };
+      const defaultMan = window.__inlineSplitBudgets[p.symbol] || budgets[p.horizon] || 100;
+      const basePrice = Number(p.priceNum) || 50000;
+      const stepUnit = basePrice >= 500000 ? 1000 : basePrice >= 100000 ? 500 : basePrice >= 20000 ? 100 : 50;
+      const roundTick = v => Math.max(stepUnit, Math.round(v / stepUnit) * stepUnit);
+
+      const splits = p.horizon === 'SHORT'
+        ? [
+            { step: '1차 (50%)', ratio: 0.50, price: roundTick(basePrice * 0.995), note: 'OB 상단·눌림' },
+            { step: '2차 (50%)', ratio: 0.50, price: roundTick(basePrice * 0.975), note: 'OB 하단·방어' }
+          ]
+        : p.horizon === 'LONG'
+          ? [
+              { step: '1차 (30%)', ratio: 0.30, price: roundTick(basePrice * 0.995), note: '추세 1차 진입' },
+              { step: '2차 (30%)', ratio: 0.30, price: roundTick(basePrice * 0.965), note: '20일선 눌림' },
+              { step: '3차 (40%)', ratio: 0.40, price: roundTick(basePrice * 0.935), note: '깊은 지지 적립' }
+            ]
+          : [
+              { step: '1차 (30%)', ratio: 0.30, price: roundTick(basePrice * 0.995), note: '1차 분할' },
+              { step: '2차 (30%)', ratio: 0.30, price: roundTick(basePrice * 0.975), note: 'OB 중단 지지' },
+              { step: '3차 (40%)', ratio: 0.40, price: roundTick(basePrice * 0.955), note: '최종 지지 방어' }
+            ];
+
+      const totalWon = defaultMan * 10000;
+      let totalQty = 0;
+      let weightedSum = 0;
+      const rowsHtml = splits.map(s => {
+        const allocWon = totalWon * s.ratio;
+        const qty = Math.max(0, Math.floor(allocWon / s.price));
+        const usedWon = qty * s.price;
+        totalQty += qty;
+        weightedSum += usedWon;
+        return `
+          <div class="grid grid-cols-4 items-center gap-1 rounded-lg bg-slate-950/90 px-2 py-1.5 text-[10px]">
+            <span class="font-bold text-sky-300">${s.step}</span>
+            <span class="text-right font-bold text-white tabular-nums">${s.price.toLocaleString('ko-KR')}원</span>
+            <span class="text-right font-extrabold text-emerald-300 tabular-nums">${qty}주</span>
+            <span class="text-right text-slate-400 truncate">${s.note}</span>
+          </div>
+        `;
+      }).join('');
+
+      const avgPrice = totalQty > 0 ? Math.round(weightedSum / totalQty) : basePrice;
+
+      return `
+        <div class="rounded-xl border border-sky-500/40 bg-slate-900/95 p-3 space-y-2.5 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sky-200">📐 ${p.name} 분할 지정가 주문표</span>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-slate-400">예산</span>
+              <input type="number" min="10" step="10" value="${defaultMan}"
+                onchange="window.__updateInlineBudget('${p.symbol}', this.value)"
+                class="w-16 rounded-md border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-right text-[11px] font-bold text-white tabular-nums focus:border-sky-400 focus:outline-none" />
+              <span class="text-[10px] text-slate-400">만원</span>
+            </div>
+          </div>
+          <div class="space-y-1">${rowsHtml}</div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 rounded-lg bg-slate-950/80 px-2.5 py-1.5 text-[10px] border border-slate-800">
+            <span class="text-slate-300">예상 평단 <strong class="text-white tabular-nums">${avgPrice.toLocaleString('ko-KR')}원</strong> (${totalQty}주)</span>
+            <span class="text-emerald-300 font-bold">목표 ${p.target}</span>
+            <span class="text-rose-300 font-bold">손절 ${p.stop}</span>
+          </div>
+        </div>
+      `;
+    };
+
+    window.__updateInlineBudget = function(symbol, val) {
+      window.__inlineSplitBudgets[symbol] = Math.max(10, Number(val) || 100);
+      renderSwingHorizonRadar();
+    };
+
+    window.__toggleInlineSplit = function(symbol, horizon) {
+      window.__openInlineSplitSymbol = (window.__openInlineSplitSymbol === symbol) ? null : symbol;
+      // Silently sync bottom SMC calculator without scrolling
+      const sel = document.getElementById('smcPlanTickerSelect');
+      const styleSel = document.getElementById('smcPlanStyleSelect');
+      const budgetEl = document.getElementById('smcPlanBudgetMan');
+      if (sel && Array.from(sel.options).some(o => o.value === symbol)) {
+        sel.value = symbol;
+        sel.dispatchEvent(new Event('change'));
+      }
+      if (styleSel) {
+        styleSel.value = horizon === 'SHORT' ? 'SWING_SHORT' : horizon === 'LONG' ? 'SWING_LONG' : 'SWING_MID';
+        styleSel.dispatchEvent(new Event('change'));
+      }
+      if (budgetEl && window.__swingTrackBudgets && window.__swingTrackBudgets[horizon]) {
+        budgetEl.value = window.__swingTrackBudgets[horizon];
+        budgetEl.dispatchEvent(new Event('input'));
+      }
+      renderSwingHorizonRadar();
+    };
+
+    function renderHoldingBuyThesis() {
+      const box = document.getElementById('holdingThesisList');
+      if (!box) return;
+      const holdings = (typeof state !== 'undefined' && state.holdings && state.holdings.length) ? state.holdings : INITIAL_HOLDINGS;
+      if (!holdings.length) {
+        box.innerHTML = '<div class="text-xs text-slate-400">현재 보유 중인 종목이 없습니다.</div>';
+        return;
+      }
+      const savedChecks = JSON.parse(localStorage.getItem('mystock_swing_thesis_checks') || '{}');
+      box.innerHTML = holdings.map(h => {
+        const reasons = h.buyReasons || [
+          '실적·수급·환율 등 핵심 매수 모멘텀 유지',
+          '시장 대비 상대 강도 및 주요 지지선 방어',
+          '종가 기준 스윙 손절선 이탈 없음'
+        ];
+        const broken = reasons.filter((_, idx) => savedChecks[h.id + '_' + idx]).length;
+        return `
+          <div class="rounded-xl border ${broken >= 2 ? 'border-rose-500/60 bg-rose-950/15' : 'border-slate-800 bg-slate-950/80'} p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">${h.name}</span>
+                <span class="rounded-md border border-sky-400/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-200">${h.swingHorizon || '중기 스윙 (1~3주)'}</span>
+              </div>
+              <span class="text-[11px] font-bold ${broken >= 2 ? 'text-rose-300' : 'text-emerald-300'}">${broken >= 2 ? '⚠️ 매수근거 훼손 (' + broken + '/3)' : '근거 유효 (' + (3 - broken) + '/3)'}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${reasons.map((r, idx) => {
+                const key = h.id + '_' + idx;
+                const ck = !!savedChecks[key];
+                return `
+                  <label class="flex items-start gap-2 text-xs cursor-pointer ${ck ? 'text-rose-300 line-through' : 'text-slate-300'}">
+                    <input type="checkbox" ${ck ? 'checked' : ''} onchange="window.__toggleThesisCheck('${key}')" class="mt-0.5 rounded border-slate-600 bg-slate-900 text-rose-500" />
+                    <span>${idx + 1}. ${r}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.__toggleThesisCheck = function(key) {
+      const saved = JSON.parse(localStorage.getItem('mystock_swing_thesis_checks') || '{}');
+      saved[key] = !saved[key];
+      localStorage.setItem('mystock_swing_thesis_checks', JSON.stringify(saved));
+      renderHoldingBuyThesis();
+    };
+
+    // ==================== 100-POINT UPGRADE: SWING SIGNAL + LIVE SHEET BRIDGE + 30s REALTIME ====================
+    window.__applySheetSwingPicks = function(newPicks, newThemes, newAvoids, latestUpd) {
+      const merged = [];
+      const pushRow = (item, fallbackHorizon) => {
+        const cat = String(item.category || item.cat || '');
+        const theme = String(item.theme || item.tag || '');
+        const name = String(item.name || '').trim();
+        if (!name) return;
+        const isAvoid = fallbackHorizon === 'AVOID' || /회피|금지/.test(cat + ' ' + theme);
+        const isEtf = /ETF|금현물|KODEX|TIGER|SOL|ACE/i.test(cat + ' ' + name);
+        let horizon = fallbackHorizon || 'MID';
+        if (isAvoid) horizon = 'AVOID';
+        else if (isEtf) horizon = 'ETF';
+        else if (/단기|눌림|반등/.test(cat)) horizon = 'SHORT';
+        else if (/장기|방산|배당/.test(cat + ' ' + theme)) horizon = 'LONG';
+        else horizon = 'MID';
+
+        const hLabelMap = {
+          SHORT: '⚡ 단기 스윙 (3~7일)',
+          MID: '🌊 중기 스윙 (1~3주)',
+          LONG: '🏔️ 장기 스윙 (1~3개월)',
+          ETF: '🥇 대형·금현물 ETF',
+          AVOID: '⛔ 스윙 회피'
+        };
+        const scMatch = (String(item.score || '') + ' ' + theme).match(/(\d{1,3})/);
+        const score = isAvoid ? 15 : (scMatch ? Math.min(99, Math.max(10, Number(scMatch[1]))) : 76);
+        const priceStr = String(item.price || item.priceText || '');
+        const priceNum = Number(priceStr.split('원')[0].replace(/[^\d]/g, '')) || 0;
+        const reasonParts = String(item.reason || item.tag || item.memo || '').split(/\s*[|·]\s*/).filter(Boolean);
+
+        merged.push({
+          horizon,
+          horizonLabel: hLabelMap[horizon],
+          score,
+          name,
+          symbol: String(item.symbol || item.ticker || ''),
+          price: priceStr || (priceNum ? priceNum.toLocaleString('ko-KR') + '원' : '-'),
+          priceNum,
+          entry: String(item.entry || '-'),
+          target: String(item.tp || item.target || '-'),
+          stop: String(item.sl || item.stop || '-'),
+          reasons: reasonParts.length ? reasonParts.slice(0, 2) : ['시트 최신 1시간 AI 분석 기반 스윙 후보'],
+          risk: reasonParts.length > 2 ? reasonParts[2] : (isAvoid ? '스윙 보유 리스크 높음 — 진입 금지' : '종가 기준 손절선 이탈 시 기계적 대응')
+        });
+      };
+
+      (newPicks || []).forEach(x => pushRow(x, 'MID'));
+      (newThemes || []).forEach(x => pushRow(x, 'SHORT'));
+      (newAvoids || []).forEach(x => pushRow(x, 'AVOID'));
+
+      if (merged.length >= 3) {
+        // Always ensure core major/gold ETFs remain available if sheet didn't list them
+        const existingNames = new Set(merged.map(x => x.name.replace(/\s*\(보유중\)/, '')));
+        SWING_HORIZON_PICKS.filter(x => x.horizon === 'ETF').forEach(etf => {
+          if (!existingNames.has(etf.name)) merged.push(etf);
+        });
+        window.__liveSwingHorizonPicks = merged;
+        if (latestUpd) window.__liveSwingUpdatedAt = latestUpd;
+        renderSwingHorizonRadar();
+      }
+    };
+
+    // Replace legacy day-trading NO-TRADE 20점 signal with Swing-only Signal (no night/lunch penalty!)
+    window.computeSwingEntrySignal = function() {
+      const briefs = (typeof state !== 'undefined' && state.briefings ? state.briefings : []);
+      const scores = briefs.map(b => {
+        const m = String(b.verdict || '').match(/(\d{1,3})\s*점/);
+        return m ? Number(m[1]) : null;
+      }).filter(v => v !== null);
+      const avgScore = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 64;
+      const highCount = scores.filter(s => s >= 75).length;
+      const regime = String((typeof state !== 'undefined' && state.marketRegime) || '');
+      const hasEventCaution = /빅이벤트|PPI|CPI|FOMC|마이크론|BOJ|경계|방어/.test(regime);
+      const isCrash = /폭락|투매|-3%|-4%|-5%|Stage 4\s*진입/.test(regime);
+
+      let swingScore = Math.min(95, Math.max(30, avgScore + (highCount >= 4 ? 10 : highCount >= 2 ? 5 : 0) - (isCrash ? 18 : hasEventCaution ? 6 : 0)));
+      let grade = 'SELECTIVE';
+      let badgeText = `🟡 스윙 분할 대응 · ${swingScore}점 (75점+ 1차 30%만)`;
+      let badgeCls = 'rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-200';
+      let lightColor = 'amber';
+      let summaryHeadline = `스윙 분할 대응 (${swingScore}점) · 빅이벤트 전 현금 45% 확보 + 75점+ 고확신만 분할`;
+
+      if (swingScore >= 75 && !isCrash) {
+        grade = 'GO';
+        badgeText = `🟢 스윙 진입 적기 · ${swingScore}점 (2~3회 분할)`;
+        badgeCls = 'rounded-full border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-200';
+        lightColor = 'emerald';
+        summaryHeadline = `스윙 진입 적기 (${swingScore}점) · 단기·중기·장기 3트랙 정상 실행`;
+      } else if (swingScore < 50 || isCrash) {
+        grade = 'NO_TRADE';
+        badgeText = `🔴 스윙 신규 진입 휴식 · ${swingScore}점 (현금 방어)`;
+        badgeCls = 'rounded-full border border-rose-400/50 bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-rose-200';
+        lightColor = 'rose';
+        summaryHeadline = `스윙 신규 진입 휴식 (${swingScore}점) · 투매 진정·바닥 확인 전 현금 대기`;
+      }
+
+      return {
+        grade, total: swingScore, badgeText, badgeCls, lightColor, summaryHeadline,
+        sessionLabel: '스윙 전용 (시간대 감점 없음 · 종가 기준 판정)',
+        sessionRule: '장중 노이즈 무시 · 08:30 장전 지정가 & 15:20 종가 손절 판정',
+        factors: [], doList: ['75점+ 종목만 2~3회 분할 진입', '종가 기준 손절선·매수근거 3줄 점검'],
+        dontList: ['빅이벤트 전날 풀매수 금지', '익절 당일 뇌동 재진입 금지']
+      };
+    };
+    window.computeDayTradeTrafficSignal = window.computeSwingEntrySignal;
+
+    // Live 30s price refresh + 5m sheet AI sync loop
+    window.__startRealtimeSwingLoop = function() {
+      if (window.__rtPriceTimer) clearInterval(window.__rtPriceTimer);
+      if (window.__rtSheetTimer) clearInterval(window.__rtSheetTimer);
+
+      const updateLiveStamp = (msg) => {
+        const el = document.getElementById('briefingUpdatedText');
+        if (el) {
+          const t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+          el.textContent = `${msg} (${t} · 실시간 30초 / AI 1시간 연동)`;
+        }
+      };
+
+      // 30-second live quote refresh
+      window.__rtPriceTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (typeof refreshLivePrices === 'function') {
+          try { refreshLivePrices(true); updateLiveStamp('실시간 시세 갱신'); } catch (e) {}
+        }
+      }, 30000);
+
+      // 5-minute Google Sheet sync to pick up hourly Gemini updates automatically
+      window.__rtSheetTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (typeof syncGoogleSheet === 'function') {
+          const url = (typeof state !== 'undefined' && state.sheetUrl) || 'https://docs.google.com/spreadsheets/d/1oV33ER03fU3njZ8y0_QUA9D3ix8XNbhtri3bnjYUyYU/edit';
+          try { syncGoogleSheet(url, true); updateLiveStamp('시트 AI 브리핑 동기화'); } catch (e) {}
+        }
+      }, 300000);
+    };
+
+    window.renderDayTradeTrafficWidget = renderSwingHorizonRadar;
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(SWING_GUARD_KEYS.CS_CFG) || 'null');
+        if (cfg) {
+          const t = document.getElementById('csTotalManInput');
+          const pEl = document.getElementById('csSwingPctInput');
+          const c = document.getElementById('csCycleSelect');
+          if (t && cfg.totalMan) t.value = cfg.totalMan;
+          if (pEl && cfg.swingPct) pEl.value = cfg.swingPct;
+          if (c && cfg.deployRatio) c.value = String(cfg.deployRatio);
+        }
+      } catch (e) {}
+      setTimeout(() => {
+        window.__renderCoreSatellite();
+        renderSwingHorizonRadar();
+        renderHoldingBuyThesis();
+        window.__startRealtimeSwingLoop();
+        const sig = window.computeSwingEntrySignal();
+        const hb = document.getElementById("hourlySummaryBadge");
+        if (hb && sig) { hb.className = sig.badgeCls; hb.textContent = sig.badgeText; }
+      }, 250);
     });
   </script>
 </body>
